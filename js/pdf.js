@@ -2,7 +2,7 @@
 (function(){
 const L=s=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=s;e.onload=ok;e.onerror=no;document.head.appendChild(e);});
 let ready=null;
-function load(){return ready||(ready=Promise.all([L('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'),L('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')]));}
+function load(){return ready||(ready=Promise.all([L('js/html2canvas.min.js'),L('js/jspdf.umd.min.js')]));}
 window.ssPdf=async function(pages,file,btn){
  const old=btn&&btn.textContent; if(btn){btn.disabled=true;btn.textContent='PDF తయారవుతోంది…';}
  try{await load();await document.fonts.ready;
