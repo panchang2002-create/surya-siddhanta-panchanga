@@ -6,7 +6,7 @@ const D={
 '☰ మెను':'☰ Menu','తెలుగు':'తెలుగు','ఓం':'Om',
 'శ్రీ వేంకట పూర్ణానంద లక్ష్యానంద నాథాయ నమః':'Śrī Veṅkaṭa Pūrṇānanda Lakṣyānanda Nāthāya Namaḥ',
 'మీ పేరుతో — పూర్తిగా ఉచితం':'In Your Name — Completely Free',
-'ఉచితం · PDF':'Free · PDF','ఉచితం · 12 నెలలు':'Free · 12 months',
+'పూర్తిగా ఉచితం · ఎలాంటి రుసుము లేదు':'Completely free · no charge at all',
 'మీ పేరుతో పంచాంగం':'Panchangam in Your Name',
 'ఉగాది నుంచి ఉగాది వరకు — నిత్య తిథి, వార, నక్షత్ర, యోగ, కరణాలు, 12 లగ్నాంత కాలాలు, నిత్య కుండలితో. మీ పేరో, మీ సంస్థ పేరో ముఖపుటపై.':'Ugadi to Ugadi — daily tithi, vara, nakshatra, yoga and karana, the 12 lagna end-times and a daily chart. Your name or your organisation’s name on the cover.',
 'ఇప్పుడే తయారుచేసుకోండి':'Make it now',
