@@ -37,7 +37,7 @@ input[type=file]{padding:8px;font-size:14px}
 .note{font-size:13.5px;color:var(--soft)}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
 .gal button{font:inherit;cursor:pointer;background:#fff;border:2px solid #e8d7ab;border-radius:14px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink);font-size:13.5px;font-weight:700}
-.gal button img,.gal .ph{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%;border-radius:10px;background:#f6ecd0}
+.gal button img,.gal .ph{width:100%;aspect-ratio:3/4;object-fit:contain;object-position:50% 100%;border-radius:10px;background:radial-gradient(circle at 50% 42%,#fff7d6,#ffd27a 55%,#e8892b)}.gal .ph{background:#f6ecd0}
 .gal .ph{display:flex;align-items:center;justify-content:center;font-size:34px;color:var(--o2)}
 .gal button.on{border-color:#c1121f;box-shadow:0 0 0 3px #c1121f33}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
@@ -70,9 +70,8 @@ input[type=file]{padding:8px;font-size:14px}
   <label>పై మంగళ వాక్యం (ఐచ్ఛికం)<input id="mv" maxlength="50" placeholder="ఉదా: శ్రీ వేంకటేశ్వరాయ నమః"></label>
   <label>కింది శుభాకాంక్ష (ఖాళీగా ఉంటే ఆ నెల పండుగ శుభాకాంక్ష)<input id="g" maxlength="60"></label>
  </div>
- <p class="note" style="margin:14px 0 6px">పేరు ఎక్కడ రావాలి?</p>
- <div class="seg" id="pos"><button data-v="top">పైన — దేవుడి ఫోటో పక్కన</button><button data-v="bot">కింద — మీ ఫోటోతో</button></div>
- <label style="margin-top:12px">మీ ఫోటో / లోగో (ఐచ్ఛికం)<input type="file" id="pup" accept="image/*"></label>
+ <p class="note" style="margin:10px 0 0">మీ పేరు, వివరాలు క్యాలెండర్ కింది భాగంలో మీ ఫోటోతో వస్తాయి.</p>
+ <label style="margin-top:12px">కింద మీ ఫోటో / లోగో (ఐచ్ఛికం)<input type="file" id="pup" accept="image/*"></label>
  <p class="note" id="pupS"></p>
 </div>
 
@@ -112,7 +111,8 @@ const MN_EN=['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','
 const WD_EN=['SUN','MON','TUE','WED','THU','FRI','SAT'],WD_TE=['ఆది','సోమ','మంగళ','బుధ','గురు','శుక్ర','శని'];
 /* దేవుళ్ళ ఫోటోలు: img/deity/ లో; లేకపోతే SS పంచాంగం web లోనివి */
 const REM='https://ss-panchangam-web.vercel.app/img/';
-const DEI=[['ganapati','శ్రీ గణపతి','ganapati-blessing-v3.webp'],['ganesha','వినాయకుడు','ganesha.jpg'],['shiva','శ్రీ శివుడు','shiva.jpg'],['vishnu','శ్రీ మహావిష్ణువు','vishnu.jpg']];
+/* పెద్ద నాణ్యత ఉన్న బొమ్మలే ఇక్కడ (పారదర్శక నేపథ్యం — చట్రంలో పూర్తిగా కనిపించేలా). మిగిలిన దేవుళ్ళ బొమ్మలు వచ్చాక ఇక్కడ చేర్చాలి. */
+const DEI=[['ganapati','శ్రీ గణపతి','ganapati-blessing-v3.webp']];
 const DVI={g:'ganesha.jpg',e:'vishnu.jpg',s:'shiva.jpg',p:'shiva.jpg'};
 const GREET=[['ఉగాది','ఉగాది'],['సంక్రాంతి','సంక్రాంతి'],['శ్రీరామ నవమి','శ్రీరామనవమి'],['వినాయక చవితి','వినాయక చవితి'],['విజయ దశమి','దసరా'],['దీపావళి','దీపావళి'],['మహా శివరాత్రి','మహాశివరాత్రి'],['కృష్ణ జన్మాష్టమి','శ్రీకృష్ణాష్టమి'],['వరలక్ష్మీ','వరలక్ష్మీ వ్రత'],['హోలికా','హోళీ'],['కార్తీక పూర్ణిమ','కార్తీక పూర్ణిమ'],['వైకుంఠ','వైకుంఠ ఏకాదశి'],['రథ సప్తమి','రథసప్తమి'],['అక్షయ తృతీయ','అక్షయ తృతీయ'],['హనుమజ్జయంతి','హనుమజ్జయంతి'],['నాగుల చవితి','నాగుల చవితి']];
 const COL={ink:'#1B1B1B',red:'#C1121F',dred:'#8E0B16',green:'#14532D',blue:'#1E3A8A',gold:'#B7791F',fest:'#FFE45E',wd:'#FFF6D6',line:'#2B2B2B',soft:'#6B4E16',yel:'#FFD21F',cream:'#FFFBEA'};
@@ -120,7 +120,7 @@ const BWC={ink:'#000',red:'#000',dred:'#000',green:'#000',blue:'#000',gold:'#000
 const SANS='"Noto Sans Telugu",sans-serif',DISP='"Ramabhadra","Noto Sans Telugu",sans-serif';
 
 /* అమరికలు దాచుకోవడం */
-const DEF={n:'',s:'',a:'',p:'',mv:'',g:'',pos:'top',dei:'ganapati',dimg:'',pimg:'',y:0,pl:0,me:'temple',bw:'',m:1};
+const DEF={n:'',s:'',a:'',p:'',mv:'',g:'',pos:'bot',dei:'ganapati',dimg:'',pimg:'',y:0,pl:0,me:'temple',bw:'',m:1};
 let V;try{V=Object.assign({},DEF,JSON.parse(localStorage.getItem('gc.v')||'{}'));}catch(e){V=Object.assign({},DEF);}
 const save=()=>{try{localStorage.setItem('gc.v',JSON.stringify(V));}catch(e){try{const o=Object.assign({},V,{dimg:'',pimg:''});localStorage.setItem('gc.v',JSON.stringify(o));}catch(_){}}};
 
@@ -134,8 +134,7 @@ $('me').value=V.me;$('bw').value=V.bw;
 ['n','s','a','p','mv','g'].forEach(k=>{$(k).value=V[k]||'';$(k).oninput=()=>{V[k]=$(k).value.trim();save();};});
 ['y','pl','bw','m'].forEach(k=>$(k).onchange=()=>{V[k]=k==='bw'?$(k).value:+$(k).value;save();});
 $('me').onchange=()=>{V.me=$('me').value;save();location.reload();};
-function posUI(){document.querySelectorAll('#pos button').forEach(b=>b.classList.toggle('on',b.dataset.v===V.pos));}
-document.querySelectorAll('#pos button').forEach(b=>b.onclick=()=>{V.pos=b.dataset.v;save();posUI();});posUI();
+V.pos='bot';
 function galUI(){
  $('gal').innerHTML=DEI.map(d=>`<button data-k="${d[0]}"><img src="img/deity/${d[2]}" onerror="this.onerror=null;this.src='${REM+d[2]}'" alt="${d[1]}" loading="lazy">${d[1]}</button>`).join('')
   +`<button data-k="up"><div class="ph">${V.dimg?`<img src="${V.dimg}" alt="">`:'⬆'}</div>మీ దేవుడి ఫోటో</button><button data-k="none"><div class="ph">—</div>ఫోటో వద్దు</button>`;
@@ -195,7 +194,12 @@ async function page(y,m){const bw=!!V.bw,C=bw?BWC:COL,W=2200,H=3400,cv=document.
  const HY=M+34,HH=560;let rx=X0;
  const dsrc=V.dei==='none'?null:V.dei==='up'?V.dimg:(DEI.find(d=>d[0]===V.dei)||DEI[0])[2];
  const dim=dsrc?await loadImg(dsrc):null;
- if(dim){const dw=460,dh=HH;c.save();arch(c,X0,HY,dw,dh);c.fillStyle=C.cream;c.fill();c.clip();if(bw)c.filter='grayscale(1)';cover(c,dim,X0,HY,dw,dh,0.2);c.filter='none';c.restore();
+ if(dim){const dw=460,dh=HH;c.save();arch(c,X0,HY,dw,dh);
+  if(V.dei!=='up'){/* పారదర్శక బొమ్మ: కాషాయ-బంగారు కాంతి వలయం మీద పూర్తి రూపం */
+   const gr=c.createRadialGradient(X0+dw/2,HY+dh*0.42,30,X0+dw/2,HY+dh*0.5,dh*0.7);gr.addColorStop(0,bw?'#fff':'#FFF7D6');gr.addColorStop(0.55,bw?'#eee':'#FFD27A');gr.addColorStop(1,bw?'#ccc':'#E8892B');c.fillStyle=gr;c.fill();c.clip();
+   if(bw)c.filter='grayscale(1)';const k=Math.min((dw-30)/dim.width,(dh-24)/dim.height),iw=dim.width*k,ih=dim.height*k;c.drawImage(dim,X0+(dw-iw)/2,HY+dh-ih-8,iw,ih);}
+  else{c.fillStyle=C.cream;c.fill();c.clip();if(bw)c.filter='grayscale(1)';cover(c,dim,X0,HY,dw,dh,0.2);}
+  c.filter='none';c.restore();
   c.strokeStyle=C.gold;c.lineWidth=12;arch(c,X0,HY,dw,dh);c.stroke();c.strokeStyle=C.red;c.lineWidth=3;arch(c,X0+14,HY+14,dw-28,dh-28);c.stroke();rx=X0+dw+34;}
  const rw=X1-rx;
  /* పైన మంగళ వాక్యం */
