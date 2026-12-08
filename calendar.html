@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>మీ పేరుతో గోడ క్యాలెండర్ — ఉచితం · శివస్వామి, మదనపల్లె</title>
+<meta name="description" content="మీకు ఇష్టమైన దేవుడి ఫోటో, మీ పేరు లేదా మీ సంస్థ పేరు, మీ ఫోటోతో జనవరి నుంచి డిసెంబర్ వరకు 12 నెలల తెలుగు గోడ క్యాలెండర్ PDF — తిథి, నక్షత్రం, వర్జ్యం, పండుగలతో. పూర్తిగా ఉచితం.">
+<link rel="icon" href="img/favicon.png">
+<style>
+/* అక్షరాలు సైట్‌లోనే (OFL ఉచిత అక్షరాలు) — ఇంటర్నెట్ నెమ్మదిగా ఉన్నా క్యాలెండర్ అక్షరాలు సరిగ్గా వస్తాయి */
+@font-face{font-family:"Ramabhadra";font-weight:400;font-display:swap;src:url(fonts/ramabhadra-telugu-400-normal.woff2) format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC}
+@font-face{font-family:"Ramabhadra";font-weight:400;font-display:swap;src:url(fonts/ramabhadra-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20B9}
+@font-face{font-family:"Noto Sans Telugu";font-weight:400 600;font-display:swap;src:url(fonts/noto-sans-telugu-telugu-400-normal.woff2) format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC}
+@font-face{font-family:"Noto Sans Telugu";font-weight:700;font-display:swap;src:url(fonts/noto-sans-telugu-telugu-700-normal.woff2) format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC}
+@font-face{font-family:"Noto Sans Telugu";font-weight:800 900;font-display:swap;src:url(fonts/noto-sans-telugu-telugu-800-normal.woff2) format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC}
+@font-face{font-family:"Noto Sans Telugu";font-weight:400 600;font-display:swap;src:url(fonts/noto-sans-telugu-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20B9}
+@font-face{font-family:"Noto Sans Telugu";font-weight:700;font-display:swap;src:url(fonts/noto-sans-telugu-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20B9}
+@font-face{font-family:"Noto Sans Telugu";font-weight:800 900;font-display:swap;src:url(fonts/noto-sans-telugu-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20B9}
+:root{--bg:#fbf6ea;--ink:#3b2a14;--soft:#6e5b3f;--o1:#b8892e;--o2:#7a5a24;--line:#ecdcb4;--card:#fffdf6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) url(img/ivory-silk-v5.webp) center top/100% auto repeat-y;color:var(--ink);font:16px/1.6 "Noto Sans Telugu",sans-serif}
+.top{position:relative;text-align:center;padding:96px 16px 22px;background:linear-gradient(90deg,#fff8e4b0,#fffdf4e0 48%,#fff8e4b0),url(img/ivory-silk-v5.webp) center/cover;overflow:hidden}
+.toran{position:absolute;left:0;right:0;top:0;height:92px;background:url(img/mango-toran-v3.webp) center -24px/410px 137px repeat-x}
+.top a{position:absolute;left:14px;top:96px;color:var(--o2);font-weight:700;text-decoration:none}
+.top h1{margin:16px 0 4px;font-size:clamp(26px,5vw,40px);color:#4a3212}.top p{margin:0;color:var(--soft)}
+main{max-width:1000px;margin:auto;padding:18px 14px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 6px 18px #7a5a241a;margin-bottom:18px}
+.card h3{margin:0 0 10px;color:#4a3212;font-size:19px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:var(--soft)}
+input,select{font:inherit;font-size:16px;padding:10px 12px;border:1px solid #e2cfa2;border-radius:10px;min-height:46px;background:#fff;color:var(--ink)}
+input[type=file]{padding:8px;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 22px;border-radius:12px;border:0;cursor:pointer;font:inherit;font-weight:800;background:linear-gradient(135deg,var(--o1),var(--o2));color:#fff;box-shadow:0 8px 20px #7a5a2440}
+.btn.lt{background:#fff;color:var(--o2);border:1.5px solid var(--o1);box-shadow:none}
+.btn:disabled{opacity:.6}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.note{font-size:13.5px;color:var(--soft)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.gal button{font:inherit;cursor:pointer;background:#fff;border:2px solid #e8d7ab;border-radius:14px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink);font-size:13.5px;font-weight:700}
+.gal button img,.gal .ph{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%;border-radius:10px;background:#f6ecd0}
+.gal .ph{display:flex;align-items:center;justify-content:center;font-size:34px;color:var(--o2)}
+.gal button.on{border-color:#c1121f;box-shadow:0 0 0 3px #c1121f33}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{font:inherit;cursor:pointer;padding:8px 14px;border-radius:999px;border:1.5px solid #e2cfa2;background:#fff;color:var(--ink);font-weight:700;font-size:14.5px}
+.seg button.on{background:#7a5a24;color:#fff;border-color:#7a5a24}
+#out img{width:100%;border-radius:8px;box-shadow:0 6px 24px #0003;margin-top:10px;background:#fff}
+.st{font-weight:700;color:#7a5a24;min-height:1.6em}
+.hint{background:#fff6dc;border:1px dashed #d9b85c;border-radius:12px;padding:10px 14px;font-size:14px}
+</style>
+</head>
+<body>
+<header class="top"><div class="toran"></div><a href="index.html">← ముఖపుట</a>
+ <h1>మీ పేరుతో గోడ క్యాలెండర్</h1><p>మీకు ఇష్టమైన దేవుడి ఫోటో · మీ పేరు లేదా సంస్థ పేరు · మీ ఫోటో — జనవరి నుంచి డిసెంబర్ వరకు 12 నెలలు, పూర్తిగా ఉచితం</p></header>
+<main>
+
+<div class="card">
+ <h3>1. పైన దేవుడి ఫోటో</h3>
+ <div class="gal" id="gal"></div>
+ <label style="margin-top:12px" id="dupL">మీ దేవుడి ఫోటో అప్‌లోడ్ చేయండి<input type="file" id="dup" accept="image/*"></label>
+ <p class="note" id="dupS"></p>
+</div>
+
+<div class="card">
+ <h3>2. మీ పేరు, వివరాలు</h3>
+ <div class="f">
+  <label>పేరు / సంస్థ పేరు<input id="n" maxlength="48" placeholder="ఉదా: శ్రీ వేంకటేశ్వర జనరల్ స్టోర్స్"></label>
+  <label>రెండో వరుస (ఐచ్ఛికం)<input id="s" maxlength="60" placeholder="ఉదా: ప్రొప్రైటర్: కె. రమేష్"></label>
+  <label>చిరునామా<input id="a" maxlength="70" placeholder="ఉదా: మెయిన్ రోడ్, మదనపల్లె"></label>
+  <label>ఫోన్<input id="p" maxlength="40" inputmode="tel"></label>
+  <label>పై మంగళ వాక్యం (ఐచ్ఛికం)<input id="mv" maxlength="50" placeholder="ఉదా: శ్రీ వేంకటేశ్వరాయ నమః"></label>
+  <label>కింది శుభాకాంక్ష (ఖాళీగా ఉంటే ఆ నెల పండుగ శుభాకాంక్ష)<input id="g" maxlength="60"></label>
+ </div>
+ <p class="note" style="margin:14px 0 6px">పేరు ఎక్కడ రావాలి?</p>
+ <div class="seg" id="pos"><button data-v="top">పైన — దేవుడి ఫోటో పక్కన</button><button data-v="bot">కింద — మీ ఫోటోతో</button></div>
+ <label style="margin-top:12px">మీ ఫోటో / లోగో (ఐచ్ఛికం)<input type="file" id="pup" accept="image/*"></label>
+ <p class="note" id="pupS"></p>
+</div>
+
+<div class="card">
+ <h3>3. సంవత్సరం, ఊరు, పద్ధతి</h3>
+ <div class="f">
+  <label>సంవత్సరం<select id="y"></select></label>
+  <label>ఊరు<select id="pl"></select></label>
+  <label>గణిత పద్ధతి<select id="me"><option value="temple">తెలుగు ఆలయాల పద్ధతి</option><option value="drik">దృక్ పద్ధతి</option></select></label>
+  <label>రంగు<select id="bw"><option value="">కలర్</option><option value="1">బ్లాక్ అండ్ వైట్ (జిరాక్స్‌కు)</option></select></label>
+  <label>చూపించాల్సిన నెల<select id="m"></select></label>
+ </div>
+ <p class="note">ప్రతి గడిలో తేదీ, తిథి, నక్షత్రం, వర్జ్యం; ఎడమ వరుసలో రాహు, యమగండ, దుర్ముహూర్తాలు; పై భాగంలో ఉదయాస్తమయాలు; ఖాళీ గడుల్లో ఆ నెల పండుగలు. పుట పరిమాణం 11 × 17 అంగుళాలు (ప్రెస్‌లో నేరుగా ముద్రించవచ్చు).</p>
+ <div class="acts"><button class="btn lt" id="pv">ఈ నెల చూపించు</button><button class="btn" id="go">12 నెలల PDF డౌన్‌లోడ్</button></div>
+ <p class="st" id="st"></p>
+ <div id="out"></div>
+</div>
+<p class="note" style="text-align:center">గణితం: అత్తూలి శివకుమార్ శర్మ (శివస్వామి), మదనపల్లె · పండుగల నిర్ణయం SS పంచాంగం నియమాల ప్రకారం</p>
+</main>
+
+<script src="js/astronomy-engine.js"></script><script src="js/tables.js"></script><script src="js/engine.js"></script><script src="js/drik.js"></script><script src="js/panchang.js"></script>
+<script>
+/* గణిత పద్ధతి పుట తెరవక ముందే నిర్ణయం (పద్ధతి మారితే పుట మళ్ళీ తెరుచుకుంటుంది) */
+try{var _c=JSON.parse(localStorage.getItem('gc.v')||'{}');if(_c.me==='drik')window.SS_GANITA='drik';}catch(e){}
+</script>
+<script src="js/nirnaya.js"></script>
+<script>
+/* మీ పేరుతో గోడ క్యాలెండర్ — SS పంచాంగం యాప్ గోడ క్యాలెండర్ గణితమే (తిథి, నక్షత్రం, వర్జ్యం, రాహు-యమ-దుర్ముహూర్తాలు, పండుగ నియమాలు),
+   కొత్త రూపం: పైన దేవుడి ఫోటో (ఎంపిక / అప్‌లోడ్), పేరు పైన లేదా కింద మీ ఫోటోతో. */
+(function(){
+'use strict';
+NKEngine.init(NK_TABLES);
+const E=NKEngine,P=NKP,$=id=>document.getElementById(id);
+const PRE=[['మదనపల్లె',13.55,78.50],['తిరుపతి',13.63,79.42],['చిత్తూరు',13.22,79.10],['అనంతపురం',14.68,77.60],['కడప',14.47,78.82],['కర్నూలు',15.83,78.04],['నెల్లూరు',14.44,79.99],['బెంగళూరు',12.972,77.594],['చెన్నై',13.083,80.27],['హైదరాబాదు',17.385,78.487],['విజయవాడ',16.506,80.648],['గుంటూరు',16.306,80.436],['విశాఖపట్నం',17.687,83.218],['రాజమహేంద్రవరం',17.0,81.8],['కాకినాడ',16.99,82.25],['ఒంగోలు',15.5,80.05],['వరంగల్',17.97,79.59],['కరీంనగర్',18.44,79.13],['నిజామాబాదు',18.67,78.1],['శ్రీకాకుళం',18.3,83.9]];
+const MN=['జనవరి','ఫిబ్రవరి','మార్చి','ఏప్రిల్','మే','జూన్','జూలై','ఆగస్టు','సెప్టెంబర్','అక్టోబర్','నవంబర్','డిసెంబర్'];
+const MN_EN=['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+const WD_EN=['SUN','MON','TUE','WED','THU','FRI','SAT'],WD_TE=['ఆది','సోమ','మంగళ','బుధ','గురు','శుక్ర','శని'];
+/* దేవుళ్ళ ఫోటోలు: img/deity/ లో; లేకపోతే SS పంచాంగం web లోనివి */
+const REM='https://ss-panchangam-web.vercel.app/img/';
+const DEI=[['ganapati','శ్రీ గణపతి','ganapati-blessing-v3.webp'],['ganesha','వినాయకుడు','ganesha.jpg'],['shiva','శ్రీ శివుడు','shiva.jpg'],['vishnu','శ్రీ మహావిష్ణువు','vishnu.jpg']];
+const DVI={g:'ganesha.jpg',e:'vishnu.jpg',s:'shiva.jpg',p:'shiva.jpg'};
+const GREET=[['ఉగాది','ఉగాది'],['సంక్రాంతి','సంక్రాంతి'],['శ్రీరామ నవమి','శ్రీరామనవమి'],['వినాయక చవితి','వినాయక చవితి'],['విజయ దశమి','దసరా'],['దీపావళి','దీపావళి'],['మహా శివరాత్రి','మహాశివరాత్రి'],['కృష్ణ జన్మాష్టమి','శ్రీకృష్ణాష్టమి'],['వరలక్ష్మీ','వరలక్ష్మీ వ్రత'],['హోలికా','హోళీ'],['కార్తీక పూర్ణిమ','కార్తీక పూర్ణిమ'],['వైకుంఠ','వైకుంఠ ఏకాదశి'],['రథ సప్తమి','రథసప్తమి'],['అక్షయ తృతీయ','అక్షయ తృతీయ'],['హనుమజ్జయంతి','హనుమజ్జయంతి'],['నాగుల చవితి','నాగుల చవితి']];
+const COL={ink:'#1B1B1B',red:'#C1121F',dred:'#8E0B16',green:'#14532D',blue:'#1E3A8A',gold:'#B7791F',fest:'#FFE45E',wd:'#FFF6D6',line:'#2B2B2B',soft:'#6B4E16',yel:'#FFD21F',cream:'#FFFBEA'};
+const BWC={ink:'#000',red:'#000',dred:'#000',green:'#000',blue:'#000',gold:'#000',fest:'#FFFFFF',wd:'#FFFFFF',line:'#000',soft:'#000',yel:'#FFFFFF',cream:'#FFFFFF'};
+const SANS='"Noto Sans Telugu",sans-serif',DISP='"Ramabhadra","Noto Sans Telugu",sans-serif';
+
+/* అమరికలు దాచుకోవడం */
+const DEF={n:'',s:'',a:'',p:'',mv:'',g:'',pos:'top',dei:'ganapati',dimg:'',pimg:'',y:0,pl:0,me:'temple',bw:'',m:1};
+let V;try{V=Object.assign({},DEF,JSON.parse(localStorage.getItem('gc.v')||'{}'));}catch(e){V=Object.assign({},DEF);}
+const save=()=>{try{localStorage.setItem('gc.v',JSON.stringify(V));}catch(e){try{const o=Object.assign({},V,{dimg:'',pimg:''});localStorage.setItem('gc.v',JSON.stringify(o));}catch(_){}}};
+
+/* ఫారం */
+const now=new Date(),Y0=now.getFullYear();
+$('y').innerHTML=[Y0,Y0+1,Y0+2].map(y=>`<option value="${y}">${y} జనవరి – డిసెంబర్</option>`).join('');
+if(!V.y)V.y=now.getMonth()>=9?Y0+1:Y0;$('y').value=V.y;
+$('pl').innerHTML=PRE.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');$('pl').value=V.pl;
+$('m').innerHTML=MN.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');$('m').value=V.m||1;
+$('me').value=V.me;$('bw').value=V.bw;
+['n','s','a','p','mv','g'].forEach(k=>{$(k).value=V[k]||'';$(k).oninput=()=>{V[k]=$(k).value.trim();save();};});
+['y','pl','bw','m'].forEach(k=>$(k).onchange=()=>{V[k]=k==='bw'?$(k).value:+$(k).value;save();});
+$('me').onchange=()=>{V.me=$('me').value;save();location.reload();};
+function posUI(){document.querySelectorAll('#pos button').forEach(b=>b.classList.toggle('on',b.dataset.v===V.pos));}
+document.querySelectorAll('#pos button').forEach(b=>b.onclick=()=>{V.pos=b.dataset.v;save();posUI();});posUI();
+function galUI(){
+ $('gal').innerHTML=DEI.map(d=>`<button data-k="${d[0]}"><img src="img/deity/${d[2]}" onerror="this.onerror=null;this.src='${REM+d[2]}'" alt="${d[1]}" loading="lazy">${d[1]}</button>`).join('')
+  +`<button data-k="up"><div class="ph">${V.dimg?`<img src="${V.dimg}" alt="">`:'⬆'}</div>మీ దేవుడి ఫోటో</button><button data-k="none"><div class="ph">—</div>ఫోటో వద్దు</button>`;
+ $('gal').querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.k===V.dei);b.onclick=()=>{V.dei=b.dataset.k;save();galUI();if(V.dei==='up'&&!V.dimg)$('dup').click();};});
+ $('dupS').textContent=V.dei==='up'?(V.dimg?'మీరు ఇచ్చిన దేవుడి ఫోటో చేరింది.':'పై బటన్‌తో ఫోటో ఎంచుకోండి.'):'';}
+galUI();
+/* ఫోటో చిన్నదిగా చేసి దాచుకోవడం (నిలువు 3:4 / చతురస్రం) */
+function readImg(file,maxW,cb){const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,maxW/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.9));};im.src=rd.result;};rd.readAsDataURL(file);}
+$('dup').onchange=()=>{const f=$('dup').files[0];if(!f)return;readImg(f,1400,d=>{V.dimg=d;V.dei='up';save();galUI();});};
+$('pup').onchange=()=>{const f=$('pup').files[0];if(!f)return;readImg(f,900,d=>{V.pimg=d;save();pupUI();});};
+function pupUI(){$('pupS').innerHTML=V.pimg?'మీ ఫోటో చేరింది · <a href="#" id="px">తీసేయి</a>':'';const x=$('px');if(x)x.onclick=e=>{e.preventDefault();V.pimg='';save();pupUI();};}
+pupUI();
+
+/* ---------- గణితం (SS పంచాంగం యాప్ గోడ క్యాలెండర్ లాగే) ---------- */
+let PLC=null,XN=null;
+function place(){const p=PRE[V.pl]||PRE[0];if(!PLC||PLC.name!==p[0]){PLC=P.prep({name:p[0],lat:p[1],lon:p[2],tz:5.5,tzid:'Asia/Kolkata'});XN=NKN.create(PLC,{});}return PLC;}
+const L=t=>place().L(t);
+function teClk(t){const l=L(t);let m=Math.round(E.fmod(l,1440));if(m===1440)m=0;const J=Math.floor(l/1440),st=P.sunTimes(J,place());
+ const ss=Math.round(E.fmod(L(st.set),1440));let pf;if(t<st.rise)pf='రాతె';else if(m<720)pf='ఉ';else if(m<960)pf='మ';else if(st.fallback||m<=ss)pf='సా';else pf='రా';
+ let h=Math.floor(m/60)%12;if(h===0)h=12;return pf+' '+h+'.'+P.pad(m%60);}
+function dayOf(J){const o=E.fromJdn(J);return P.day(o.y,o.m,o.d,place());}
+function cellData(J){const x=dayOf(J),xp=dayOf(J-1);
+ const ang=arr=>{const e=arr.filter(q=>q.end<x.sr1);if(!e.length)return[arr[0].name+' పూర్తి'];const Lx=[e[0].name+' '+teClk(e[0].end)];if(e[1])Lx.push('ఉపరి '+e[1].name+' '+teClk(e[1].end));return Lx;};
+ const v=[];(xp.varjyam||[]).filter(q=>q.from<x.sr&&q.to>x.sr).forEach(q=>v.push('ఉ.శే.వ. '+teClk(q.to)));
+ (x.varjyam||[]).filter(q=>q.from>=x.sr&&q.from<x.sr1).forEach(q=>v.push('వ '+teClk(q.from)+(q.to<x.sr1?' – '+teClk(q.to):' ల')));
+ return{x,T:ang(x.T),N:ang(x.N),V:v.length?v:['వర్జ్యం లేదు']};}
+
+/* ---------- బొమ్మల సహాయకాలు ---------- */
+const IC={};
+function loadImg(src){if(!src)return Promise.resolve(null);if(IC[src])return Promise.resolve(IC[src]);
+ const one=s=>new Promise(r=>{const i=new Image();if(/^https?:/.test(s))i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=()=>r(null);i.src=s;});
+ return (async()=>{let im=null;if(/^data:/.test(src))im=await one(src);else{im=await one('img/deity/'+src);if(!im)im=await one(REM+src);}if(im)IC[src]=im;return im;})();}
+function fit(c,txt,maxW,w,size,min,fam){let z=size;c.font=w+' '+z+'px '+fam;while(c.measureText(txt).width>maxW&&z>min){z-=1;c.font=w+' '+z+'px '+fam;}return z;}
+function wrap(c,txt,maxW){const w=String(txt).split(/\s+/),o=[];let cur='';for(const x of w){const t=cur?cur+' '+x:x;if(c.measureText(t).width>maxW&&cur){o.push(cur);cur=x;}else cur=t;}if(cur)o.push(cur);return o;}
+function rrect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function arch(c,x,y,w,h){const r=w/2;c.beginPath();c.moveTo(x,y+h);c.lineTo(x,y+r);c.arc(x+r,y+r,r,Math.PI,0);c.lineTo(x+w,y+h);c.closePath();}
+function cover(c,im,x,y,w,h,fy){const k=Math.max(w/im.width,h/im.height),sw=w/k,sh=h/k,sx=(im.width-sw)/2,sy=Math.max(0,Math.min(im.height-sh,(im.height-sh)*(fy??0.25)));c.drawImage(im,sx,sy,sw,sh,x,y,w,h);}
+function greet(fs){for(const[k,g] of GREET){if(fs.some(f=>f.te.includes(k)))return g+' శుభాకాంక్షలు';}return 'శుభమస్తు';}
+/* పేరు వరుసలు: అసలు అక్షర ఎత్తు కొలిచి ఒకదానికొకటి తగలకుండా */
+function nameBlock(c,C,rows,x,y,w,h,align){
+ const fitRows=sc=>rows.map(([s,col,wt,z,mn,f])=>{fit(c,s,w,wt,Math.round(z*sc),Math.round(mn*sc),f);const m=c.measureText(s);return{s,col,font:c.font,asc:m.actualBoundingBoxAscent,desc:m.actualBoundingBoxDescent};});
+ let R=null;for(let sc=1;sc>0.45;sc-=0.05){R=fitRows(sc);const tot=R.reduce((a,r)=>a+r.asc+r.desc,0)+(R.length-1)*16;if(tot<=h)break;}
+ const tot=R.reduce((a,r)=>a+r.asc+r.desc,0)+(R.length-1)*16;let yy=y+(h-tot)/2;c.textAlign=align;const ax=align==='center'?x+w/2:x;
+ R.forEach(r=>{yy+=r.asc;c.font=r.font;c.fillStyle=r.col;c.fillText(r.s,ax,yy);yy+=r.desc+16;});}
+
+/* ---------- ఒక నెల పుట (2200 × 3400 = 11 × 17 అంగుళాలు, 200 dpi) ---------- */
+async function page(y,m){const bw=!!V.bw,C=bw?BWC:COL,W=2200,H=3400,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+ try{const T='తెలుగు 2027';await Promise.all(['400 60px "Ramabhadra"','700 30px "Noto Sans Telugu"','800 30px "Noto Sans Telugu"'].map(f=>document.fonts.load(f,T)));}catch(e){}
+ const pl=place(),J1=E.jdn(y,m,1),nd=E.jdn(m===12?y+1:y,m===12?1:m+1,1)-J1,off=E.fmod(J1+1,7);
+ const fest=XN.range(J1,J1+nd-1).filter(f=>f.cat!=='e'||/ఏకాదశి/.test(f.te));
+ const top=V.pos!=='bot',name=V.n||'మీ పేరు / సంస్థ పేరు';
+ c.fillStyle='#fff';c.fillRect(0,0,W,H);
+ const M=46;c.strokeStyle=C.red;c.lineWidth=10;c.strokeRect(M,M,W-2*M,H-2*M);c.strokeStyle=C.gold;c.lineWidth=3;c.strokeRect(M+16,M+16,W-2*M-32,H-2*M-32);
+ const X0=M+34,X1=W-M-34,IW=X1-X0;
+
+ /* 1. పై భాగం: దేవుడి ఫోటో + పేరు / సంవత్సర శీర్షిక */
+ const HY=M+34,HH=560;let rx=X0;
+ const dsrc=V.dei==='none'?null:V.dei==='up'?V.dimg:(DEI.find(d=>d[0]===V.dei)||DEI[0])[2];
+ const dim=dsrc?await loadImg(dsrc):null;
+ if(dim){const dw=460,dh=HH;c.save();arch(c,X0,HY,dw,dh);c.fillStyle=C.cream;c.fill();c.clip();if(bw)c.filter='grayscale(1)';cover(c,dim,X0,HY,dw,dh,0.2);c.filter='none';c.restore();
+  c.strokeStyle=C.gold;c.lineWidth=12;arch(c,X0,HY,dw,dh);c.stroke();c.strokeStyle=C.red;c.lineWidth=3;arch(c,X0+14,HY+14,dw-28,dh-28);c.stroke();rx=X0+dw+34;}
+ const rw=X1-rx;
+ /* పైన మంగళ వాక్యం */
+ let ty=HY;if(V.mv){c.textAlign='center';c.fillStyle=C.red;fit(c,V.mv,rw-40,'700',44,28,SANS);c.fillText(V.mv,rx+rw/2,ty+46);ty+=70;}
+ if(top){
+  /* పేరు పైన: పేరు, రెండో వరుస, చిరునామా, ఫోన్; కింద సంవత్సర పట్టీ */
+  let nx=rx,nw=rw;const pim=V.pimg?await loadImg(V.pimg):null;
+  if(pim){const s=250,px=X1-s-6,py=ty+(HY+HH-140-ty-s)/2;c.save();c.beginPath();c.arc(px+s/2,py+s/2,s/2,0,7);c.clip();if(bw)c.filter='grayscale(1)';cover(c,pim,px,py,s,s,0.2);c.filter='none';c.restore();c.strokeStyle=C.gold;c.lineWidth=8;c.beginPath();c.arc(px+s/2,py+s/2,s/2,0,7);c.stroke();nw=rw-s-30;}
+  const rows=[[name,C.green,'400',150,70,DISP]];if(V.s)rows.push([V.s,C.blue,'700',58,30,SANS]);if(V.a)rows.push([V.a,C.red,'700',52,28,SANS]);if(V.p)rows.push(['☎ '+V.p,C.ink,'700',50,28,SANS]);
+  nameBlock(c,C,rows,nx,ty+6,nw,HY+HH-140-ty-12,'center');
+  const by=HY+HH-120;c.fillStyle=C.red;rrect(c,rx,by,rw,120,18);c.fill();if(bw){c.strokeStyle='#000';c.lineWidth=3;c.stroke();}
+  c.fillStyle=bw?'#000':'#fff';c.textAlign='center';const tt=y+' తెలుగు క్యాలెండర్ · పంచాంగం';fit(c,tt,rw-60,'400',78,40,DISP);c.fillText(tt,rx+rw/2,by+90);
+ }else{
+  /* పేరు కింద: పైన పెద్ద సంవత్సరం, పసుపు పట్టీ */
+  const bh=HY+HH-ty-150;c.fillStyle=C.red;rrect(c,rx,ty,rw,bh,22);c.fill();if(bw){c.strokeStyle='#000';c.lineWidth=3;c.stroke();}
+  c.fillStyle=bw?'#000':'#fff';c.textAlign='center';fit(c,String(y),rw-80,'400',Math.min(330,bh*0.95),120,DISP);const mt=c.measureText(String(y));
+  c.fillText(String(y),rx+rw/2,ty+bh/2+(mt.actualBoundingBoxAscent-mt.actualBoundingBoxDescent)/2);
+  const sy=HY+HH-130;c.fillStyle=C.yel;rrect(c,rx,sy,rw,130,18);c.fill();c.strokeStyle=C.red;c.lineWidth=4;c.stroke();
+  c.fillStyle=C.dred;const tt='తెలుగు క్యాలెండర్ · పంచాంగం';fit(c,tt,rw-60,'400',90,44,DISP);c.fillText(tt,rx+rw/2,sy+98);
+ }
+
+ /* 2. సంవత్సర-మాస వివరం, నెల పేరు, ఉదయాస్తమయాలు */
+ const ry=HY+HH+22,rh=300;c.fillStyle=C.red;c.fillRect(X0,ry,IW,7);
+ const bx=X0,by=ry+24,bw1=520,bh=rh-34;c.strokeStyle=C.line;c.lineWidth=3;c.fillStyle=C.cream;c.fillRect(bx,by,bw1,bh);c.strokeRect(bx,by,bw1,bh);
+ const x1=dayOf(J1),xl=dayOf(J1+nd-1);
+ const mdesc=x=>(x.masa.adhika?'అధిక ':'')+x.masa.short+' '+(x.T[0].idx<15?'శుక్ల':'బహుళ')+' '+x.T[0].name;
+ const info=`స్వస్తిశ్రీ చాంద్రమాన శ్రీ ${x1.masa.samv} నామ సంవత్సర ${mdesc(x1)} నుండి`+(xl.masa.samv!==x1.masa.samv?` శ్రీ ${xl.masa.samv} నామ సంవత్సర`:'')+` ${mdesc(xl)} వరకు. శాలివాహన శకం ${x1.masa.saka}.`;
+ c.textAlign='left';c.fillStyle=C.ink;c.font='500 33px '+SANS;wrap(c,info,bw1-30).slice(0,5).forEach((l,i)=>c.fillText(l,bx+16,by+50+i*44));
+ const sw=460,sx=X1-sw;c.fillStyle=C.cream;c.fillRect(sx,by,sw,bh);c.strokeRect(sx,by,sw,bh);c.textAlign='center';c.font='700 30px '+SANS;c.fillStyle=C.blue;
+ [['తేది',sx+70],['ఉదయం',sx+215],['అస్తమయం',sx+370]].forEach(([t,xx])=>c.fillText(t,xx,by+46));
+ c.font='700 35px '+SANS;c.fillStyle=C.ink;[1,8,15,22,29].filter(d=>d<=nd).forEach((d,i)=>{const s=P.sunTimes(J1+d-1,pl),hm=t=>{const l=Math.round(E.fmod(L(t),1440));let h=Math.floor(l/60)%12;if(!h)h=12;return h+'.'+P.pad(l%60);};
+  c.fillText(String(d),sx+70,by+94+i*42);c.fillText(hm(s.rise),sx+215,by+94+i*42);c.fillText(hm(s.set),sx+370,by+94+i*42);});
+ const mx=bx+bw1+20,mw=sx-20-mx;c.fillStyle=bw?'#fff':C.green;rrect(c,mx,by,mw,bh,14);c.fill();if(bw){c.strokeStyle='#000';c.stroke();}
+ const half=mw*0.46;c.fillStyle=bw?'#000':'#fff';c.textAlign='center';fit(c,String(y),half-20,'400',200,100,DISP);c.fillText(String(y),mx+half/2+16,by+bh/2+70);
+ c.fillStyle=bw?'#000':C.yel;fit(c,MN[m-1],mw-half-40,'400',110,50,DISP);c.fillText(MN[m-1],mx+half+(mw-half)/2,by+bh/2-6);
+ c.fillStyle=bw?'#000':'#fff';fit(c,MN_EN[m-1],mw-half-40,'800',70,36,'"Noto Sans Telugu",Arial,sans-serif');c.fillText(MN_EN[m-1],mx+half+(mw-half)/2,by+bh/2+86);
+
+ /* 3. గడులు */
+ const FH=top?150:330,gy=ry+rh+18,gx=X0,gw=IW,gh=H-M-34-FH-gy,wdw=330,ncol=6,cw=(gw-wdw)/ncol,rhh=gh/7;
+ const DZ=Math.min(128,rhh*0.43),LY=DZ*1.06+38;
+ const cells=new Map();for(let d=1;d<=nd;d++)cells.set(off+d-1,d);
+ const isF=J=>fest.some(f=>f.n===J&&(f.cat==='f'||f.cat==='d'));
+ for(let r=0;r<7;r++){const yy=gy+r*rhh;
+  c.fillStyle=C.wd;c.fillRect(gx,yy,wdw,rhh);
+  const fJ=J1+E.fmod(r-off,7),fx=dayOf(fJ);
+  c.textAlign='left';c.fillStyle=r===0?C.red:C.blue;c.font='800 '+Math.round(DZ*0.5)+'px "Noto Sans Telugu",Arial,sans-serif';c.fillText(WD_EN[r],gx+20,yy+DZ*0.56);
+  c.fillStyle=r===0?C.red:C.green;fit(c,WD_TE[r],wdw-40,'400',Math.round(DZ*0.58),36,DISP);c.fillText(WD_TE[r],gx+20,yy+DZ*1.2);
+  c.fillStyle=C.ink;const tl=[];const rng=(a,b)=>teClk(a)+'–'+teClk(b).replace(/^\S+\s/,'');
+  if(fx.rahu)tl.push('రాహు '+rng(fx.rahu.from,fx.rahu.to));if(fx.yama)tl.push('యమ '+rng(fx.yama.from,fx.yama.to));
+  (fx.durm||[]).filter(q=>!q.night).forEach(q=>tl.push('దు '+rng(q.from,q.to)));
+  const tlh=Math.min(36,(rhh-DZ*1.2-16)/Math.max(1,Math.min(4,tl.length)));
+  tl.slice(0,4).forEach((t,i)=>{fit(c,t,wdw-30,'700',Math.min(31,tlh-4),18,SANS);c.fillText(t,gx+20,yy+DZ*1.2+tlh*(i+1));});
+  for(let k=0;k<ncol;k++){const idx=k*7+r,cx=gx+wdw+k*cw,d=cells.get(idx);if(!d)continue;const J=J1+d-1,F=isF(J);
+   if(F){c.fillStyle=C.fest;c.fillRect(cx,yy,cw,rhh);}
+   const cd=cellData(J),fs=fest.filter(f=>f.n===J);let dx=cx+cw/2;
+   const cat=fs.some(f=>/ఏకాదశి/.test(f.te))?'e':fs.some(f=>/వినాయక|గణేశ|సంకట/.test(f.te))?'g':fs.map(f=>f.cat).find(q=>DVI[q])||null;
+   if(cat){const im=await loadImg(DVI[cat]);if(im){const s=Math.min(100,rhh*0.33);if(bw)c.filter='grayscale(1)';c.save();rrect(c,cx+10,yy+12,s,s,10);c.clip();cover(c,im,cx+10,yy+12,s,s,0.15);c.restore();c.filter='none';dx=cx+cw/2+36;}}
+   c.textAlign='center';c.fillStyle=E.fmod(J+1,7)===0||F?C.red:C.ink;c.font='400 '+Math.round(DZ)+'px '+DISP;c.fillText(String(d),dx,yy+DZ*1.04);
+   if(cd.x.T.some(q=>q.idx===14&&q.end>=cd.x.sr&&q.end<cd.x.sr1)){c.strokeStyle=C.gold;c.lineWidth=4;c.beginPath();c.arc(cx+cw-32,yy+36,17,0,7);c.stroke();}
+   if(cd.x.T.some(q=>q.idx===29&&q.end>=cd.x.sr&&q.end<cd.x.sr1)){c.fillStyle=C.ink;c.beginPath();c.arc(cx+cw-32,yy+36,17,0,7);c.fill();}
+   const lines=[...cd.T.map(t=>[t,C.red]),...cd.N.map(t=>[t,C.blue]),...cd.V.map(t=>[t,C.ink])];const avail=rhh-LY+20,lh=Math.min(36,avail/Math.max(lines.length,3));
+   lines.forEach(([t,col],i)=>{c.fillStyle=col;fit(c,t,cw-14,'700',Math.min(31,lh-3),16,SANS);c.fillText(t,cx+cw/2,yy+LY+i*lh);});}}
+ c.strokeStyle=C.line;c.lineWidth=3;c.strokeRect(gx,gy,gw,gh);for(let r=1;r<7;r++){c.beginPath();c.moveTo(gx,gy+r*rhh);c.lineTo(gx+gw,gy+r*rhh);c.stroke();}
+ for(let k=0;k<=ncol;k++){c.beginPath();c.moveTo(gx+wdw+k*cw,gy);c.lineTo(gx+wdw+k*cw,gy+gh);c.stroke();}
+ /* 4. ఖాళీ గడుల్లో పండుగల జాబితా */
+ const blocks=[];for(let k=0;k<ncol;k++){let r0=null;for(let r=0;r<=7;r++){const emp=r<7&&!cells.has(k*7+r);if(emp&&r0===null)r0=r;if(!emp&&r0!==null){blocks.push({k,r0,r1:r});r0=null;}}}
+ blocks.sort((a,b)=>a.k-b.k||a.r0-b.r0);
+ const items=[],seen=new Set();for(const f of fest){if(f.cat==='e'&&!/ఏకాదశి/.test(f.te))continue;const o=E.fromJdn(f.n),k=o.d+f.te;if(seen.has(k))continue;seen.add(k);items.push([o.d,f.te]);}
+ items.sort((a,b)=>a[0]-b[0]);let ii=0;
+ for(const b of blocks){if(ii>=items.length)break;const bx2=gx+wdw+b.k*cw,by2=gy+b.r0*rhh,bh2=(b.r1-b.r0)*rhh;c.fillStyle=C.fest;c.fillRect(bx2+4,by2+4,cw-8,bh2-8);
+  c.textAlign='center';c.fillStyle=C.red;c.font='400 46px '+DISP;let yy=by2+56;if(blocks.indexOf(b)===0){c.fillText('పండుగలు',bx2+cw/2,yy);yy+=20;}
+  c.textAlign='left';const lh2=32;c.font='700 25px '+SANS;
+  while(ii<items.length){const[d,te]=items[ii];const Lw=wrap(c,te,cw-76);if(yy+Lw.length*lh2>by2+bh2-12)break;c.fillStyle=C.red;c.fillText(String(d),bx2+12,yy+lh2);c.fillStyle=C.ink;Lw.forEach((l,j)=>c.fillText(l,bx2+56,yy+lh2*(j+1)));yy+=lh2*Lw.length+6;ii++;}}
+ /* పట్టని పండుగలు ఉంటే కింది పట్టీ పైన ఒక వరుసలో */
+ const rest=items.slice(ii);
+
+ /* 5. కింది భాగం */
+ const fy=gy+gh+12,fh=H-M-34-fy;const gr=V.g||greet(fest);
+ const credit=PRE[V.pl][0]+' కాలమానం · '+(window.SS_GANITA==='drik'?'దృక్ పద్ధతి':'తెలుగు ఆలయాల పద్ధతి')+' · గణితం: శివస్వామి, మదనపల్లె · sivaswamymadanapalli.com';
+ if(rest.length){c.textAlign='center';c.fillStyle=C.ink;const rt=rest.map(([d,t])=>d+' '+t).join(' · ');fit(c,rt,IW-40,'700',28,16,SANS);c.fillText(rt,W/2,fy+26);}
+ const fy2=fy+(rest.length?34:0);
+ if(top){c.textAlign='center';c.fillStyle=C.red;fit(c,gr,IW-200,'400',88,44,DISP);c.fillText(gr,W/2,fy2+82);
+  c.fillStyle=C.soft;fit(c,credit,IW-60,'400',25,16,SANS);c.fillText(credit,W/2,H-M-40);}
+ else{
+  const bh3=fh-(rest.length?34:0)-48;c.fillStyle=C.cream;rrect(c,X0,fy2,IW,bh3,20);c.fill();c.strokeStyle=C.red;c.lineWidth=5;c.stroke();
+  let nx=X0+30,nw=IW-60;const pim=V.pimg?await loadImg(V.pimg):null;
+  if(pim){const s=bh3-36,px=X0+24,py=fy2+18;c.save();c.beginPath();c.arc(px+s/2,py+s/2,s/2,0,7);c.clip();if(bw)c.filter='grayscale(1)';cover(c,pim,px,py,s,s,0.2);c.filter='none';c.restore();c.strokeStyle=C.gold;c.lineWidth=8;c.beginPath();c.arc(px+s/2,py+s/2,s/2,0,7);c.stroke();nx=px+s+30;nw=X1-30-nx;}
+  const gw2=Math.min(560,nw*0.36);
+  const rows=[[name,C.green,'400',120,56,DISP]];if(V.s)rows.push([V.s,C.blue,'700',48,26,SANS]);if(V.a)rows.push([V.a,C.red,'700',44,24,SANS]);if(V.p)rows.push(['☎ '+V.p,C.ink,'700',44,24,SANS]);
+  nameBlock(c,C,rows,nx,fy2+12,nw-gw2-20,bh3-24,'center');
+  c.strokeStyle=C.gold;c.lineWidth=3;c.beginPath();c.moveTo(X1-gw2-20,fy2+30);c.lineTo(X1-gw2-20,fy2+bh3-30);c.stroke();
+  c.fillStyle=C.red;c.textAlign='center';c.font='400 64px '+DISP;const gl=wrap(c,gr,gw2-30);let gz=64;while(gl.length>3&&gz>34){gz-=4;c.font='400 '+gz+'px '+DISP;gl.splice(0,gl.length,...wrap(c,gr,gw2-30));}
+  const glh=gz*1.25,gy0=fy2+bh3/2-(gl.length*glh)/2+gz;gl.slice(0,3).forEach((l,i)=>c.fillText(l,X1-gw2/2-10,gy0+i*glh));
+  c.fillStyle=C.soft;fit(c,credit,IW-60,'400',25,16,SANS);c.fillText(credit,W/2,H-M-34-10);}
+ return cv;}
+
+/* ---------- చూపు, PDF ---------- */
+const st=$('st');
+function busy(b){$('pv').disabled=$('go').disabled=b;}
+$('pv').onclick=async()=>{busy(true);st.textContent='తయారవుతోంది…';try{const cv=await page(+$('y').value,+$('m').value);$('out').innerHTML='';const im=document.createElement('img');im.src=cv.toDataURL('image/jpeg',.8);im.alt='క్యాలెండర్ నమూనా పుట';$('out').appendChild(im);st.textContent='క్రింద చూడండి. నచ్చితే "12 నెలల PDF డౌన్‌లోడ్" నొక్కండి.';im.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){st.textContent='లోపం: '+e.message;}finally{busy(false);}};
+const LS=s=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=s;e.onload=ok;e.onerror=no;document.head.appendChild(e);});
+$('go').onclick=async()=>{busy(true);const y=+$('y').value;try{
+ if(!window.jspdf){st.textContent='PDF పరికరం తెచ్చుకుంటోంది…';await LS('js/jspdf.umd.min.js');}
+ const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:'pt',format:[792,1224],compress:true});
+ for(let m=1;m<=12;m++){st.textContent='నెల '+m+' / 12 …';await new Promise(r=>setTimeout(r,20));const cv=await page(y,m);if(m>1)pdf.addPage([792,1224]);pdf.addImage(cv.toDataURL('image/jpeg',.86),'JPEG',0,0,792,1224);}
+ const fn='Goda_Calendar_'+y+(V.bw?'_BW':'')+'.pdf';pdf.save(fn);st.textContent='తయారైంది: '+fn;
+}catch(e){st.textContent='లోపం: '+e.message;}finally{busy(false);}};
+})();
+</script>
+</body>
+</html>
