@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>జాతక చక్రం — శివస్వామి, మదనపల్లె</title>
+<meta name="description" content="పుట్టిన తేదీ, సమయం, ఊరు ఇచ్చి దృక్ పద్ధతి లేదా తెలుగు ఆలయ (మిశ్ర) పద్ధతిలో రాశి చక్రం, గ్రహ స్ఫుటాలు, జనన పంచాంగం, వింశోత్తరి దశలు పొందండి. ఉచితం.">
+<link rel="icon" href="img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Noto+Sans+Telugu:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffaf5;--card:#fff;--ink:#2a1a10;--soft:#6b5a4e;--o1:#f58a1f;--o2:#e8530c;--line:#fbe3cc}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans Telugu","Poppins",sans-serif}
+header{background:linear-gradient(135deg,var(--o1),var(--o2));color:#fff;padding:14px max(4vw,14px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header a{color:#fff;text-decoration:none;font-weight:700}header h1{margin:0;font-size:22px;margin-right:auto}
+main{max-width:1000px;margin:auto;padding:22px max(4vw,14px) 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 6px 18px rgba(232,83,12,.07);margin-bottom:20px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+label{display:flex;flex-direction:column;font-size:14px;font-weight:600;color:var(--soft);gap:4px}
+input,select{font:inherit;font-size:16px;padding:10px 12px;border:1px solid #e9cdb2;border-radius:10px;min-height:46px;background:#fff;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 24px;border-radius:12px;border:0;cursor:pointer;font:inherit;font-weight:700;background:linear-gradient(135deg,var(--o1),var(--o2));color:#fff}
+.btn.w{background:#fff;color:var(--o2);border:2px solid var(--o2)}
+h2{font-size:22px;margin:0 0 12px;color:var(--o2)}
+.chart{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,minmax(86px,auto));border:2px solid #7a2e00;max-width:520px;margin:auto;background:#fff}
+.chart div{border:1px solid #c98a5a;padding:4px 5px;font-size:13.5px;position:relative}
+.chart small{display:block;color:#a0603a;font-size:11px}
+.chart b{color:#7a2e00;font-weight:700;margin-right:5px}
+.chart .mid{grid-column:2/4;grid-row:2/4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#fff6ec;font-size:13px}
+.chart .lg{background:#fff0dd}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}th{color:var(--o2);font-size:14px}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}.pg div{background:#fff6ec;border-radius:10px;padding:8px 12px}.pg span{display:block;font-size:13px;color:var(--soft)}
+.note{font-size:13.5px;color:var(--soft)}
+.scroll{overflow-x:auto}
+#res{display:none}
+@media print{header,.noprint,form{display:none!important}body{background:#fff}.card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}#res{display:block!important}}
+</style>
+</head>
+<body>
+<header><h1>జాతక చక్రం</h1><a href="index.html">← ముఖపుట</a></header>
+<main>
+<form class="card" id="fm">
+ <h2>జనన వివరాలు</h2>
+ <div class="f">
+  <label>పేరు<input id="nm" placeholder="పేరు" autocomplete="off"></label>
+  <label>పుట్టిన తేదీ<input id="dt" type="date" required></label>
+  <label>పుట్టిన సమయం<input id="tm" type="time" required></label>
+  <label>ఊరు<select id="pl"></select></label>
+  <label>అక్షాంశం (ఉత్తరం)<input id="lat" type="number" step="0.001" inputmode="decimal"></label>
+  <label>రేఖాంశం (తూర్పు)<input id="lon" type="number" step="0.001" inputmode="decimal"></label>
+  <label>గణిత పద్ధతి<select id="me"><option value="misra">తెలుగు ఆలయ (మిశ్ర) పద్ధతి</option><option value="drik">దృక్ పద్ధతి (లాహిరి)</option></select></label>
+ </div>
+ <p class="note">మిశ్ర పద్ధతిలో రవి, చంద్రులు సవరించిన సిద్ధాంత నరకంఠీరవ గణితంతో; ఇతర గ్రహాలు, లగ్నం దృక్ గణితం (లాహిరి అయనాంశ) తో. సమయం భారత కాలమానం (IST).</p>
+ <button class="btn" type="submit">జాతకం వేయండి</button>
+</form>
+<div id="res">
+ <div class="card"><h2 id="rt"></h2><p class="note" id="rs"></p>
+  <div class="chart" id="ch"></div></div>
+ <div class="card"><h2>జనన పంచాంగం</h2><div class="pg" id="pn"></div></div>
+ <div class="card"><h2>గ్రహ స్ఫుటాలు</h2><div class="scroll"><table id="gt"></table></div><p class="note">(వ) = వక్రం</p></div>
+ <div class="card"><h2>వింశోత్తరి మహాదశలు</h2><p id="bal"></p><div class="scroll"><table id="dt2"></table></div></div>
+ <div class="noprint" style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn" id="pdf">PDF గా సేవ్ / ముద్రణ</button><button class="btn w" id="sh">WhatsApp లో పంపండి</button></div>
+ <p class="note" style="margin-top:18px">© అత్తూలి శివకుమార్ శర్మ (శివస్వామి), మదనపల్లె · sivaswamymadanapalli.com</p>
+</div>
+</main>
+<script src="js/astronomy-engine.js"></script><script src="js/tables.js"></script><script src="js/engine.js"></script><script src="js/drik.js"></script><script src="js/jataka.js"></script>
+<script>
+{
+const PRE=[['మదనపల్లె',13.55,78.50],['తిరుపతి',13.63,79.42],['చిత్తూరు',13.22,79.10],['అనంతపురం',14.68,77.60],['కడప',14.47,78.82],['కర్నూలు',15.83,78.04],['నెల్లూరు',14.44,79.99],['బెంగళూరు',12.972,77.594],['చెన్నై',13.083,80.27],['హైదరాబాదు',17.385,78.487],['విజయవాడ',16.506,80.648],['గుంటూరు',16.306,80.436],['రాజమహేంద్రవరం',16.99,81.78],['కాకినాడ',16.96,82.24],['విశాఖపట్నం',17.687,83.218],['శ్రీకాకుళం',18.30,83.90],['ఒంగోలు',15.50,80.05],['వరంగల్',17.97,79.59],['కరీంనగర్',18.44,79.13],['ఖమ్మం',17.25,80.15],['మైసూరు',12.30,76.64],['ముంబై',19.076,72.877],['ఢిల్లీ',28.61,77.21]];
+const $=id=>document.getElementById(id);
+$('pl').innerHTML=PRE.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('')+'<option value="x">ఇతర ఊరు (అక్షాంశ, రేఖాంశాలు ఇవ్వండి)</option>';
+const setPl=()=>{const v=$('pl').value;if(v!=='x'){$('lat').value=PRE[v][1];$('lon').value=PRE[v][2];}};$('pl').onchange=setPl;setPl();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fd=ms=>{const d=new Date(ms);return String(d.getDate()).padStart(2,'0')+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+d.getFullYear();};
+// దక్షిణ భారత చక్రం: మీనం మేషం వృషభం మిథునం / కుంభం .. కర్కాటకం / మకరం .. సింహం / ధనుస్సు వృశ్చికం తుల కన్య
+const POS={11:[1,1],0:[1,2],1:[1,3],2:[1,4],10:[2,1],3:[2,4],9:[3,1],4:[3,4],8:[4,1],7:[4,2],6:[4,3],5:[4,4]};
+let last=null;
+$('fm').onsubmit=e=>{e.preventDefault();
+ const [y,m,d]=$('dt').value.split('-').map(Number),[hh,mm]=$('tm').value.split(':').map(Number);
+ const lat=+$('lat').value,lon=+$('lon').value; if(!y||isNaN(hh)||!isFinite(lat)||!isFinite(lon)){alert('వివరాలు పూర్తిగా ఇవ్వండి');return;}
+ const r=SSJataka.compute({y,m,d,hh,mm,lat,lon,tz:5.5,method:$('me').value});last=r;
+ const nm=$('nm').value.trim(), plName=$('pl').value==='x'?lat+'°, '+lon+'°':PRE[$('pl').value][0];
+ $('rt').textContent=(nm?nm+' — ':'')+'రాశి చక్రం';
+ $('rs').textContent=String(d).padStart(2,'0')+'-'+String(m).padStart(2,'0')+'-'+y+' · '+$('tm').value+' IST · '+plName+' · '+($('me').value==='drik'?'దృక్ పద్ధతి':'తెలుగు ఆలయ (మిశ్ర) పద్ధతి');
+ const cells={};for(let i=0;i<12;i++)cells[i]=[];
+ cells[r.lagna.rasi].push('<b>లగ్నం</b>');for(const g of r.grahas)cells[g.rasi].push('<b>'+g.short+(g.vakra?'(వ)':'')+'</b>');
+ let h='';for(let i=0;i<12;i++){const [rw,cl]=POS[i];h+=`<div class="${i===r.lagna.rasi?'lg':''}" style="grid-row:${rw};grid-column:${cl}"><small>${SSJataka.RASI[i]}</small>${cells[i].join(' ')}</div>`;}
+ h+=`<div class="mid"><b>${esc(nm||'జాతకం')}</b>లగ్నం: ${r.lagna.rasiName} ${r.lagna.deg}<br>జన్మ రాశి: ${r.panch.rasi}<br>నక్షత్రం: ${r.panch.nak}</div>`;
+ $('ch').innerHTML=h;
+ const P=r.panch;$('pn').innerHTML=[['వారం',P.vara],['తిథి',P.tithi],['నక్షత్రం',P.nak],['యోగం',P.yoga],['కరణం',P.karana],['జన్మ రాశి',P.rasi],['లగ్నం',r.lagna.rasiName+' '+r.lagna.deg]].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
+ $('gt').innerHTML='<tr><th>గ్రహం</th><th>రాశి</th><th>స్ఫుటం</th><th>నక్షత్రం · పాదం</th><th>భావం</th></tr>'+
+  `<tr><td><b>లగ్నం</b></td><td>${r.lagna.rasiName}</td><td>${r.lagna.deg}</td><td>${r.lagna.nakName} · ${r.lagna.pada}</td><td>1</td></tr>`+
+  r.grahas.map(g=>`<tr><td><b>${g.name}</b>${g.vakra?' (వ)':''}</td><td>${g.rasiName}</td><td>${g.deg}</td><td>${g.nakName} · ${g.pada}</td><td>${g.bhava}</td></tr>`).join('');
+ const by=r.balance.years,Y=Math.floor(by),Mo=Math.floor((by-Y)*12),D=Math.round(((by-Y)*12-Mo)*30.44);
+ $('bal').innerHTML=`జనన సమయంలో <b>${r.balance.lord} మహాదశ</b> శేషం: ${Y} సం. ${Mo} నె. ${D} రో.`;
+ $('dt2').innerHTML='<tr><th>మహాదశ</th><th>సంవత్సరాలు</th><th>ప్రారంభం</th><th>ముగింపు</th></tr>'+r.dasa.map((x,i)=>`<tr><td><b>${x.lord}</b></td><td>${x.years}</td><td>${i?fd(x.start):'జననం ('+fd((r.input&&0)||Date.UTC(y,m-1,d,hh,mm)-5.5*3600000)+')'}</td><td>${fd(x.end)}</td></tr>`).join('');
+ $('res').style.display='block';$('res').scrollIntoView({behavior:'smooth'});
+};
+$('pdf').onclick=()=>window.print();
+$('sh').onclick=()=>{if(!last)return;const g=last.grahas.map(x=>x.name+' '+x.rasiName+' '+x.deg).join('\n');
+ const t=($('nm').value||'జాతకం')+'\n'+$('rs').textContent+'\nలగ్నం: '+last.lagna.rasiName+' '+last.lagna.deg+'\n'+g+'\n\nsivaswamymadanapalli.com';
+ location.href='https://wa.me/?text='+encodeURIComponent(t);};
+}
+</script>
+</body>
+</html>
