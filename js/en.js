@@ -14,7 +14,7 @@ const D={
 'పైన మీకు ఇష్టమైన దేవుడి ఫోటో (ఎంచుకోండి లేదా మీరే అప్‌లోడ్ చేయండి), మీ పేరు లేదా సంస్థ పేరు, చిరునామా, ఫోన్, మీ ఫోటో — జనవరి నుంచి డిసెంబర్ వరకు ఇంగ్లీషు తేదీలు, తెలుగు తిథులు, నక్షత్రాలు, వర్జ్యం, పండుగలు, రాహుకాల పట్టికతో. 11 × 17 అంగుళాల ప్రెస్ PDF.':'Your chosen deity picture on top (pick one or upload your own), your name or organisation, address, phone and photo — January to December with English dates, Telugu tithis, nakshatras, varjyam, festivals and Rahu Kalam. Print-ready 11 × 17 inch PDF.',
 'క్యాలెండర్ తయారుచేసుకోండి':'Make the calendar',
 'నమూనా: కింద ఫోటో స్థానంలో మీ ఫోటో, మీ పేరు వస్తాయి':'Sample: your photo and name appear in the bottom panel',
-'పూజ్యశ్రీ అప్పస్వామి వారు':'Pūjyaśrī Appaswamy',
+'పూజ్యశ్రీ అప్పాస్వామి వారు':'Pūjyaśrī Appāswāmy',
 '— శ్రీ శివకోటి శ్రీ మహాలక్ష్మీ శ్రీపీఠం, అనంతపురం':'— Sri Sivakoti Sri Mahalakshmi Sripeetham, Anantapur',
 'పూజ్యశ్రీ మధుర పాలశంకర శర్మ గారు':'Pūjyaśrī Madhura Palasankara Sarma',
 '(రాజమహేంద్రవరం)':'(Rajamahendravaram)',
