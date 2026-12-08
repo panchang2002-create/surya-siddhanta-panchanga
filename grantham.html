@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<title>శివ శ్రీ జ్యౌతిష లక్ష్యామృతం — ఆన్‌లైన్‌లో చదవండి</title>
+<meta name="description" content="అత్తూలి శివకుమార్ శర్మ (శివస్వామి) గారి 'శివ శ్రీ జ్యౌతిష లక్ష్యామృతం — సులభ జ్యోతిష పాఠాలు Vol.1' ఉచితంగా ఆన్‌లైన్‌లో చదవండి.">
+<link rel="icon" href="img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf6ea;--ink:#3b2a14;--o1:#b8892e;--o2:#7a5a24;--line:#ecdcb4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) url(img/ivory-silk-v5.webp) center top/100% auto repeat-y;color:var(--ink);font:16px/1.6 "Noto Sans Telugu",sans-serif}
+header{position:sticky;top:0;z-index:5;background:#fffdf6ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+header a{color:var(--o2);font-weight:700;text-decoration:none;margin-right:auto}@media(max-width:480px){header{gap:5px}button{min-width:36px;padding:4px 8px}input{width:54px}}
+button,input{font:inherit;min-height:42px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 12px}
+button{cursor:pointer;font-weight:700;background:linear-gradient(135deg,var(--o1),var(--o2));color:#fff;border:0;min-width:42px}
+input{width:70px;text-align:center}
+.wrap{overflow:auto;padding:14px 8px 40px;text-align:center}
+#pg{display:inline-block;max-width:100%;box-shadow:0 8px 24px #7a5a2433;border-radius:4px;background:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:width .15s}
+#pg img{display:block;width:100%;height:auto;pointer-events:none}
+.t{text-align:center;padding:10px 12px 0}.t h1{font-size:20px;margin:0;color:var(--o2)}.t p{margin:2px 0 0;font-size:14px;opacity:.8}
+.nb{display:flex;justify-content:center;gap:10px;margin:14px 0}
+</style>
+</head>
+<body oncontextmenu="return false">
+<header><a href="index.html">← ముఖపుట</a>
+ <button id="zo" aria-label="చిన్నది">−</button><button id="zi" aria-label="పెద్దది">+</button>
+ <button id="pv" aria-label="వెనుక పుట">‹</button><input id="pn" type="number" min="1" max="172" value="1" aria-label="పుట సంఖ్య"><span>/ 172</span><button id="nx" aria-label="తరువాతి పుట">›</button></header>
+<div class="t"><h1>శివ శ్రీ జ్యౌతిష లక్ష్యామృతం</h1><p>సులభ జ్యోతిష పాఠాలు · Vol. 1 · అత్తూలి శివకుమార్ శర్మ (శివస్వామి)</p></div>
+<div class="wrap" id="wr"><div id="pg"><img id="im" alt="పుట" draggable="false"></div></div>
+<div class="nb"><button id="pv2">‹ వెనుక పుట</button><button id="nx2">తరువాతి పుట ›</button></div>
+<script>
+{
+const N=172,$=id=>document.getElementById(id),im=$('im'),pg=$('pg');
+let p=1,z=1;try{p=+(location.hash.slice(1))||+localStorage.getItem('bk.p')||1;}catch(e){}
+const base=()=>Math.min(760,document.documentElement.clientWidth-16);
+function show(){p=Math.max(1,Math.min(N,p));im.src='book/'+String(p).padStart(3,'0')+'.webp';$('pn').value=p;
+ pg.style.width=Math.round(base()*z)+'px';history.replaceState(null,'','#'+p);try{localStorage.setItem('bk.p',p);}catch(e){}
+ const n=new Image();n.src='book/'+String(Math.min(N,p+1)).padStart(3,'0')+'.webp';}
+const go=d=>{p+=d;show();window.scrollTo({top:0});};
+$('pv').onclick=$('pv2').onclick=()=>go(-1);$('nx').onclick=$('nx2').onclick=()=>go(1);
+$('zi').onclick=()=>{z=Math.min(3,z+.25);show();};$('zo').onclick=()=>{z=Math.max(.5,z-.25);show();};
+$('pn').onchange=e=>{p=+e.target.value||1;show();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
+let sx=null;$('wr').addEventListener('touchstart',e=>{if(e.touches.length===1)sx=e.touches[0].clientX;},{passive:true});
+$('wr').addEventListener('touchend',e=>{if(sx==null||z>1)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>70)go(dx<0?1:-1);sx=null;});
+addEventListener('resize',show);show();
+}
+</script>
+</body>
+</html>
