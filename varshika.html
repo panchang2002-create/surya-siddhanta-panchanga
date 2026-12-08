@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>మీ పేరుతో సంవత్సర పంచాంగం — ఉచితం · శివస్వామి, మదనపల్లె</title>
+<title>మీ పేరుతో పంచాంగం — ఉచితం · శివస్వామి, మదనపల్లె</title>
 <meta name="description" content="మీ పేరు, ఊరు ఇస్తే జనవరి నుంచి డిసెంబర్ వరకు 12 నెలల పంచాంగం మీ పేరుతో PDF గా — ఉచితంగా. తెలుగు ఆలయాల పద్ధతి లేదా దృక్ పద్ధతి.">
 <link rel="icon" href="img/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -37,45 +37,62 @@ input,select{font:inherit;font-size:16px;padding:10px 12px;border:1px solid #e2c
 .cover h2{font-size:34px;color:#4a3212;margin:18px 0 6px}.cover .nm{font-size:26px;color:#7a5a24;font-weight:800;margin:24px 0 4px}
 .cover .inv{display:inline-block;padding:8px 18px;background:linear-gradient(110deg,#e9cf7c,#f8e7a8 45%,#d9b85c);border:1px solid #b8892e;border-radius:6px;font-weight:700;color:#5a3f10}
 .note{font-size:13.5px;color:var(--soft)}
+.pq{width:794px;max-width:100%;background:#fff;color:#2a1a08;padding:14px 18px;border:1px solid #e2cfa2;font-size:10.5px}
+.pq .ph{display:flex;justify-content:space-between;border-bottom:2px solid #b8892e;padding-bottom:3px;margin-bottom:4px;font-weight:700;color:#7a5a24;font-size:11.5px}
+.dy{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;border-bottom:1px dashed #d9c38f;padding:6px 0;height:252px;overflow:hidden}
+.dy:last-of-type{border-bottom:0}
+.dh{grid-column:1/-1;display:flex;justify-content:space-between;background:#f6ecd0;border-radius:4px;padding:2px 8px;font-weight:800;color:#4a3212;font-size:12px}
+.kc{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,36px);border:1.5px solid #7a2e00;font-size:9.5px;height:146px}
+.kc div{border:.5px solid #c98a5a;padding:1px 2px;line-height:1.15;color:#7a2e00;font-weight:700;overflow:hidden}
+.kc .m{grid-column:2/4;grid-row:2/4;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;color:#5a3f10;background:#fff8ea;font-size:9px}
+.kc .lg{background:#fde9c9}
+.dd p{margin:0 0 2px;line-height:1.35}.dd b{color:#5a3f10}
+.ln{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);gap:1px 6px;font-size:9.5px;background:#fffaf0;border:1px solid #efdfb7;border-radius:4px;padding:3px 6px}
+.ln span b{color:#7a5a24}
+.cv2{width:794px;max-width:100%;height:1123px;max-height:none;background:#fff url(img/ivory-silk-v5.webp) center/cover;border:1px solid #e2cfa2;text-align:center;position:relative;overflow:hidden;padding:130px 40px 40px}
+.cv2 .toran{height:120px;background-size:520px 173px;background-position:center -30px}
+.cv2 .ph2{width:250px;height:250px;border-radius:50%;margin:20px auto;border:6px solid #e6c46a;overflow:hidden;background:#000;box-shadow:0 10px 30px #7a5a2455}.cv2 .ph2 img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.cv2 h2{font-size:40px;color:#4a3212;margin:10px 0}.cv2 .nm{font-size:30px;color:#7a5a24;font-weight:800;margin:26px 0 2px}
 .wrapx{overflow-x:auto}
 </style>
 </head>
 <body>
 <header class="top"><div class="toran"></div><a href="index.html">← ముఖపుట</a>
- <h1>మీ పేరుతో సంవత్సర పంచాంగం</h1><p>జనవరి నుంచి డిసెంబర్ వరకు 12 నెలలు — పూర్తిగా ఉచితం</p></header>
+ <h1>మీ పేరుతో పంచాంగం</h1><p>ఉగాది నుంచి ఉగాది వరకు — నిత్య తిథి, వార, నక్షత్ర, యోగ, కరణాలు, లగ్నాంత కాలాలు, నిత్య కుండలితో — పూర్తిగా ఉచితం</p></header>
 <main>
 <form class="card" id="fm">
  <div class="f">
-  <label>మీ పేరు<input id="nm" required maxlength="40" placeholder="ఉదా: శ్రీ రామకృష్ణ శర్మ గారు"></label>
+  <label>మీ పేరు / సంస్థ పేరు<input id="nm" required maxlength="40" placeholder="ఉదా: శ్రీ రామకృష్ణ శర్మ / శ్రీ లక్ష్మీ ట్రేడర్స్"></label>
+  <label>రూపం<select id="ty"><option value="ug">ఉగాది–ఉగాది (కుండలి, లగ్నాంతాలతో)</option><option value="jan">జనవరి–డిసెంబర్ (నెల పట్టికలు)</option></select></label>
   <label>సంవత్సరం<select id="yr"></select></label>
   <label>ఊరు<select id="pl"></select></label>
   <label>గణిత పద్ధతి<select id="me"><option value="temple">తెలుగు ఆలయాల పద్ధతి</option><option value="drik">దృక్ పద్ధతి</option></select></label>
  </div>
- <p class="note">ప్రతి రోజూ: వారం, తిథి, నక్షత్రం, యోగం, కరణం (అంత్య కాలాలతో), సూర్యోదయాస్తమయాలు, రాహుకాలం, వర్జ్యం.</p>
+ <p class="note">ప్రతి రోజూ: వారం, తిథి, నక్షత్రం, యోగం, కరణం (అంత్య కాలాలతో), సూర్యోదయాస్తమయాలు, రాహుకాలం, వర్జ్యం, అమృత కాలం, 12 లగ్నాంత కాలాలు, సూర్యోదయ కుండలి. ఉగాది–ఉగాది పంచాంగం సుమారు 100 పుటలు — ఫోన్‌లో తయారవడానికి ఒకటి రెండు నిమిషాలు పట్టవచ్చు.</p>
  <button class="btn" type="submit" id="go">పంచాంగం తయారుచేయండి</button>
 </form>
 <div class="card" id="dl" style="display:none;text-align:center"><p id="msg" style="margin:0 0 12px"></p><button class="btn" id="pdf">PDF డౌన్‌లోడ్ చేసుకోండి</button></div>
 <div class="wrapx"><div class="pages" id="pages"></div></div>
 </main>
-<script src="js/astronomy-engine.js"></script><script src="js/tables.js"></script><script src="js/engine.js"></script><script src="js/drik.js"></script><script src="js/panchang.js"></script><script src="js/pdf.js"></script>
+<script src="js/astronomy-engine.js"></script><script src="js/tables.js"></script><script src="js/engine.js"></script><script src="js/drik.js"></script><script src="js/panchang.js"></script><script src="js/varsha.js"></script><script src="js/pdf.js"></script>
 <script>
 {
 const PRE=[['మదనపల్లె',13.55,78.50],['తిరుపతి',13.63,79.42],['చిత్తూరు',13.22,79.10],['అనంతపురం',14.68,77.60],['కడప',14.47,78.82],['కర్నూలు',15.83,78.04],['నెల్లూరు',14.44,79.99],['బెంగళూరు',12.972,77.594],['చెన్నై',13.083,80.27],['హైదరాబాదు',17.385,78.487],['విజయవాడ',16.506,80.648],['గుంటూరు',16.306,80.436],['రాజమహేంద్రవరం',16.99,81.78],['కాకినాడ',16.96,82.24],['విశాఖపట్నం',17.687,83.218],['శ్రీకాకుళం',18.30,83.90],['ఒంగోలు',15.50,80.05],['వరంగల్',17.97,79.59],['కరీంనగర్',18.44,79.13],['ఖమ్మం',17.25,80.15]];
 const MN=['జనవరి','ఫిబ్రవరి','మార్చి','ఏప్రిల్','మే','జూన్','జూలై','ఆగస్టు','సెప్టెంబర్','అక్టోబర్','నవంబర్','డిసెంబర్'];
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 $('pl').innerHTML=PRE.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
-const Y=new Date().getFullYear();$('yr').innerHTML=[Y,Y+1].map(y=>`<option${y===Y+1&&new Date().getMonth()>=10?' selected':''}>${y}</option>`).join('');
+const Y=new Date().getFullYear();$('yr').innerHTML=[Y-1,Y,Y+1].map(y=>`<option${y===Y+1&&new Date().getMonth()>=10||y===Y&&new Date().getMonth()<10?' selected':''}>${y}</option>`).join('');
 NKEngine.init(NK_TABLES);
 const clk=(pl,t,sr)=>NKP.ttdClock(pl.L(t),sr).replace(/^ప\./,'మ.').replace(/^తె\./,'రాతె.');
 function anga(list,P,pl){const inn=list.filter(s=>s.end<P.sr1);if(!inn.length)return list[0].name+' పూర్తి';
  return inn.map((s,i)=>(i?'ఉపరి ':'')+s.name+' '+clk(pl,s.end,P.srMin)).join(' ');}
 let fname='';
-$('fm').onsubmit=async e=>{e.preventDefault();
+async function janGen(){
  const nm=$('nm').value.trim().replace(/\s*గారు$/,'');if(!nm)return;const y=+$('yr').value,p=PRE[+$('pl').value],me=$('me').value;
  window.SS_GANITA=me==='drik'?'drik':'';
  $('go').disabled=true;$('go').textContent='లెక్కిస్తోంది…';await new Promise(r=>setTimeout(r,30));
  const meth=me==='drik'?'దృక్ పద్ధతి':'తెలుగు ఆలయాల పద్ధతి';
- let h=`<div class="cover pgp"><div class="toran"></div><span class="inv">శ్రీ వేంకట పూర్ణానంద లక్ష్యానంద నాథాయ నమః</span><h2>${y} సంవత్సర పంచాంగం</h2><p>జనవరి – డిసెంబర్ · ${p[0]} · ${meth}</p><div class="nm">${esc(nm)}</div><p>గారి కోసం ప్రత్యేకంగా</p><p style="margin-top:60px;font-size:14px">అత్తూలి శివకుమార్ శర్మ (శివస్వామి), మదనపల్లె<br>sivaswamymadanapalli.com · 94403 50226</p></div>`;
+ let h=`<div class="cover pgp"><div class="toran"></div><span class="inv">శ్రీ వేంకట పూర్ణానంద లక్ష్యానంద నాథాయ నమః</span><h2>${y} సంవత్సర పంచాంగం</h2><p>జనవరి – డిసెంబర్ · ${p[0]} · ${meth}</p><div class="nm">${esc(nm)}</div><p>కోసం ప్రత్యేకంగా</p><p style="margin-top:60px;font-size:14px">అత్తూలి శివకుమార్ శర్మ (శివస్వామి), మదనపల్లె<br>sivaswamymadanapalli.com · 94403 50226</p></div>`;
  for(let m=1;m<=12;m++){
   const pl={lat:p[1],lon:p[2],tz:5.5,tzid:'Asia/Kolkata'};let rows='';let masa='';
   const D=NKP.month(y,m,pl);
@@ -83,13 +100,50 @@ $('fm').onsubmit=async e=>{e.preventDefault();
    const vj=P.varjyam.map(v=>v.to<=P.sr1?C(v.from)+'–'+C(v.to):C(v.from)+' ల').join(', ')||'—';
    rows+=`<tr class="${P.vara===0?'su':''}"><td>${P.d} ${NKP.N.vs[P.vara]}</td><td>${anga(P.T,P,pl)}</td><td>${anga(P.N,P,pl)}</td><td>${anga(P.Y,P,pl)}</td><td>${anga(P.K,P,pl)}</td><td>${C(P.sr)}<br>${C(P.ss)}</td><td>${C(P.rahu.from)}–${C(P.rahu.to)}</td><td>${vj}</td></tr>`;}
   const m2=D[D.length-1].masa;
-  h+=`<div class="pgx pgp"><div class="hd"><b>${MN[m-1]} ${y}</b><span>${D[0].masa?D[0].masa.samv+' నామ సంవత్సరం':''}<br>${masa}${m2&&m2.label!==masa?' – '+m2.label:''} మాసం</span></div><div class="nm">${esc(nm)} గారి కోసం · ${p[0]}</div>
+  h+=`<div class="pgx pgp"><div class="hd"><b>${MN[m-1]} ${y}</b><span>${D[0].masa?D[0].masa.samv+' నామ సంవత్సరం':''}<br>${masa}${m2&&m2.label!==masa?' – '+m2.label:''} మాసం</span></div><div class="nm">${esc(nm)} · ${p[0]}</div>
   <table><thead><tr><th>తేదీ</th><th>తిథి</th><th>నక్షత్రం</th><th>యోగం</th><th>కరణం</th><th>ఉదయం<br>అస్తమయం</th><th>రాహుకాలం</th><th>వర్జ్యం</th></tr></thead><tbody>${rows}</tbody></table>
   <div class="ft"><span>${meth} · ఉ/మ/సా/రా/రాతె కాలమానం</span><span>శివస్వామి, మదనపల్లె · sivaswamymadanapalli.com</span></div></div>`;
   $('go').textContent='లెక్కిస్తోంది… '+m+'/12';await new Promise(r=>setTimeout(r,0));
  }
  window.__ran=1;$('pages').innerHTML=h;fname=y+'_panchangam_'+nm.replace(/[^\p{L}\p{N}]+/gu,'_')+'.pdf';
- $('msg').textContent=nm+' గారి '+y+' పంచాంగం సిద్ధం — 13 పుటలు.';$('dl').style.display='block';
+ $('msg').textContent=nm+' — '+y+' పంచాంగం సిద్ధం — 13 పుటలు.';$('dl').style.display='block';
+ $('go').disabled=false;$('go').textContent='మళ్ళీ తయారుచేయండి';$('dl').scrollIntoView({behavior:'smooth'});
+}
+
+const RS=['మే','వృ','మి','క','సిం','కన్య','తు','వృశ్చి','ధ','మక','కుం','మీ'],RN=NKP.N.rashi;
+const POS={11:[1,1],0:[1,2],1:[1,3],2:[1,4],10:[2,1],3:[2,4],9:[3,1],4:[3,4],8:[4,1],7:[4,2],6:[4,3],5:[4,4]};
+const GS=[['Sun','ర'],['Moon','చం'],['Mars','కు'],['Mercury','బు'],['Jupiter','గు'],['Venus','శు'],['Saturn','శ'],['Rahu','రా'],['Ketu','కే']];
+function dayBlock(P,pl,lat,lon){const C=t=>clk(pl,t,P.srMin);
+ const o=SSVarsha.others(P.sr),L={Sun:P.sun.abs,Moon:P.moon.abs,...o},asc=SSVarsha.ascAt(P.sr,lat,lon),lr=Math.floor(asc/30);
+ const cells={};for(let i=0;i<12;i++)cells[i]=[];cells[lr].push('ల');for(const[k,s]of GS)cells[Math.floor(((L[k]%360)+360)%360/30)].push(s);
+ let k='';for(let i=0;i<12;i++){const[r,c]=POS[i];k+=`<div class="${i===lr?'lg':''}" style="grid-row:${r};grid-column:${c}">${cells[i].join(' ')}</div>`;}
+ k+=`<div class="m">ఉదయ<br>కుండలి</div>`;
+ const vj=P.varjyam.map(v=>v.to<=P.sr1?C(v.from)+'–'+C(v.to):C(v.from)+' ల').join(', ')||'లేదు';
+ const am=P.amritam.map(v=>v.to<=P.sr1?C(v.from)+'–'+C(v.to):C(v.from)+' ల').join(', ')||'లేదు';
+ const lg=SSVarsha.lagnas(P.sr,P.sr1,lat,lon).filter(x=>x.end).map(x=>`<span><b>${RN[x.r]}</b> ${C(x.end)}</span>`).join('');
+ return `<div class="dy"><div class="dh"><span>${String(P.d).padStart(2,'0')}-${String(P.m).padStart(2,'0')}-${P.y} · ${P.varaName}</span><span>${P.masa?P.masa.label+' మాసం · ':''}${P.paksha} పక్షం</span></div>
+ <div class="kc">${k}</div><div class="dd"><p><b>తిథి:</b> ${anga(P.T,P,pl)}</p><p><b>నక్షత్రం:</b> ${anga(P.N,P,pl)}</p><p><b>యోగం:</b> ${anga(P.Y,P,pl)}</p><p><b>కరణం:</b> ${anga(P.K,P,pl)}</p>
+ <p><b>సూర్యోదయం:</b> ${C(P.sr)} · <b>అస్తమయం:</b> ${C(P.ss)} · <b>రాహుకాలం:</b> ${C(P.rahu.from)}–${C(P.rahu.to)}</p><p><b>వర్జ్యం:</b> ${vj} · <b>అమృత కాలం:</b> ${am}</p><p><b>లగ్నం (ఉదయం):</b> ${RN[lr]} · <b>చంద్ర రాశి:</b> ${RN[P.moon.r]}</p></div>
+ <div class="ln">${lg}</div></div>`;}
+$('fm').onsubmit=async e=>{e.preventDefault();
+ if($('ty').value==='jan')return janGen();
+ const nm=$('nm').value.trim().replace(/\s*గారు$/,'');if(!nm)return;const y=+$('yr').value,p=PRE[+$('pl').value],me=$('me').value;
+ window.SS_GANITA=me==='drik'?'drik':'';$('go').disabled=true;$('go').textContent='ఉగాది వెతుకుతోంది…';await new Promise(r=>setTimeout(r,30));
+ const pl={lat:p[1],lon:p[2],tz:5.5,tzid:'Asia/Kolkata'},meth=me==='drik'?'దృక్ పద్ధతి':'తెలుగు ఆలయాల పద్ధతి';
+ const u0=SSVarsha.ugadi(y,pl),u1=SSVarsha.ugadi(y+1,pl);
+ const J0=NKEngine.jdn(...u0),J1=NKEngine.jdn(...u1);const P0=NKP.day(...u0,pl);
+ const samv=P0.masa?P0.masa.samv:'';
+ let h=`<div class="cv2 pgp"><div class="toran"></div><span class="inv" style="display:inline-block;padding:8px 18px;background:linear-gradient(110deg,#e9cf7c,#f8e7a8 45%,#d9b85c);border:1px solid #b8892e;border-radius:6px;font-weight:700;color:#5a3f10">శ్రీ వేంకట పూర్ణానంద లక్ష్యానంద నాథాయ నమః</span>
+ <h2>శ్రీ ${samv} నామ సంవత్సర పంచాంగం</h2><p style="font-size:17px">ఉగాది ${u0[2]}-${u0[1]}-${u0[0]} నుంచి ${(()=>{const o=NKEngine.fromJdn(J1-1);return o.d+'-'+o.m+'-'+o.y})()} వరకు · ${p[0]} · ${meth}</p>
+ <div class="nm">${esc(nm)}</div><p style="font-size:18px">కోసం ప్రత్యేకంగా</p>
+ <div class="ph2"><img src="img/swamy.jpg" alt=""></div>
+ <p style="font-size:16px;font-weight:700">గణితం: అత్తూలి శివకుమార్ శర్మ (శివస్వామి), మదనపల్లె</p><p style="font-size:14px">sivaswamymadanapalli.com · 94403 50226</p></div>`;
+ let page=[],pn=0;const flush=()=>{if(!page.length)return;pn++;h+=`<div class="pq pgp"><div class="ph"><span>${esc(nm)} · ${samv} నామ సంవత్సర పంచాంగం</span><span>${p[0]} · ${meth} · పుట ${pn}</span></div>${page.join('')}</div>`;page=[];};
+ for(let J=J0,i=0;J<J1;J++,i++){const o=NKEngine.fromJdn(J);page.push(dayBlock(NKP.day(o.y,o.m,o.d,pl),pl,p[1],p[2]));if(page.length===4)flush();
+  if(i%12===0){$('go').textContent='లెక్కిస్తోంది… '+Math.round(100*i/(J1-J0))+'%';await new Promise(r=>setTimeout(r,0));}}
+ flush();
+ window.__ran=1;$('pages').innerHTML=h;fname=samv+'_panchangam_'+nm.replace(/[^\p{L}\p{N}]+/gu,'_')+'.pdf';
+ $('msg').textContent=nm+' — '+samv+' నామ సంవత్సర పంచాంగం సిద్ధం — '+(pn+1)+' పుటలు.';$('dl').style.display='block';
  $('go').disabled=false;$('go').textContent='మళ్ళీ తయారుచేయండి';$('dl').scrollIntoView({behavior:'smooth'});
 };
 let ranWith=null;
