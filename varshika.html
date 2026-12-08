@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>మీ పేరుతో సంవత్సర పంచాంగం — ఉచితం · శివస్వామి, మదనపల్లె</title>
+<meta name="description" content="మీ పేరు, ఊరు ఇస్తే జనవరి నుంచి డిసెంబర్ వరకు 12 నెలల పంచాంగం మీ పేరుతో PDF గా — ఉచితంగా. తెలుగు ఆలయాల పద్ధతి లేదా దృక్ పద్ధతి.">
+<link rel="icon" href="img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf6ea;--ink:#3b2a14;--soft:#6e5b3f;--o1:#b8892e;--o2:#7a5a24;--line:#ecdcb4;--card:#fffdf6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) url(img/ivory-silk-v5.webp) center top/100% auto repeat-y;color:var(--ink);font:16px/1.6 "Noto Sans Telugu",sans-serif}
+.top{position:relative;text-align:center;padding:96px 16px 22px;background:linear-gradient(90deg,#fff8e4b0,#fffdf4e0 48%,#fff8e4b0),url(img/ivory-silk-v5.webp) center/cover;overflow:hidden}
+.toran{position:absolute;left:0;right:0;top:0;height:92px;background:url(img/mango-toran-v3.webp) center -24px/410px 137px repeat-x}
+.top a{position:absolute;left:14px;top:96px;color:var(--o2);font-weight:700;text-decoration:none}
+.top h1{margin:16px 0 4px;font-size:clamp(26px,5vw,40px);color:#4a3212}.top p{margin:0;color:var(--soft)}
+main{max-width:980px;margin:auto;padding:18px 14px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 6px 18px #7a5a241a;margin-bottom:18px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:var(--soft)}
+input,select{font:inherit;font-size:16px;padding:10px 12px;border:1px solid #e2cfa2;border-radius:10px;min-height:46px;background:#fff;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 26px;border-radius:12px;border:0;cursor:pointer;font:inherit;font-weight:800;background:linear-gradient(135deg,var(--o1),var(--o2));color:#fff;box-shadow:0 8px 20px #7a5a2440}
+.btn:disabled{opacity:.6}
+.pages{display:flex;flex-direction:column;gap:18px;align-items:center}
+.pgx{width:794px;max-width:100%;background:#fff;color:#2a1a08;padding:22px 24px;border:1px solid #e2cfa2;font-size:11px}
+.pgx .hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #b8892e;padding-bottom:6px;margin-bottom:6px}
+.pgx .hd b{font-size:20px;color:#7a5a24}.pgx .hd span{font-size:12px;text-align:right}
+.pgx .nm{text-align:center;font-weight:800;font-size:14px;color:#4a3212;margin:2px 0 6px}
+.pgx table{width:100%;border-collapse:collapse}.pgx th{background:#f6ecd0;color:#5a3f10;font-size:10.5px}
+.pgx th,.pgx td{border:1px solid #e2cfa2;padding:3px 4px;vertical-align:top;line-height:1.35}
+.pgx td:first-child{white-space:nowrap;font-weight:700}
+.pgx tr.su td{background:#fff6e3}
+.pgx .ft{margin-top:6px;display:flex;justify-content:space-between;font-size:10px;color:#7a5a24}
+.cover{width:794px;max-width:100%;min-height:600px;background:#fff url(img/ivory-silk-v5.webp) center/cover;border:1px solid #e2cfa2;text-align:center;position:relative;overflow:hidden;padding:120px 30px 40px}
+.cover .toran{height:110px;background-size:480px 160px;background-position:center -28px}
+.cover h2{font-size:34px;color:#4a3212;margin:18px 0 6px}.cover .nm{font-size:26px;color:#7a5a24;font-weight:800;margin:24px 0 4px}
+.cover .inv{display:inline-block;padding:8px 18px;background:linear-gradient(110deg,#e9cf7c,#f8e7a8 45%,#d9b85c);border:1px solid #b8892e;border-radius:6px;font-weight:700;color:#5a3f10}
+.note{font-size:13.5px;color:var(--soft)}
+.wrapx{overflow-x:auto}
+</style>
+</head>
+<body>
+<header class="top"><div class="toran"></div><a href="index.html">← ముఖపుట</a>
+ <h1>మీ పేరుతో సంవత్సర పంచాంగం</h1><p>జనవరి నుంచి డిసెంబర్ వరకు 12 నెలలు — పూర్తిగా ఉచితం</p></header>
+<main>
+<form class="card" id="fm">
+ <div class="f">
+  <label>మీ పేరు<input id="nm" required maxlength="40" placeholder="ఉదా: శ్రీ రామకృష్ణ శర్మ గారు"></label>
+  <label>సంవత్సరం<select id="yr"></select></label>
+  <label>ఊరు<select id="pl"></select></label>
+  <label>గణిత పద్ధతి<select id="me"><option value="temple">తెలుగు ఆలయాల పద్ధతి</option><option value="drik">దృక్ పద్ధతి</option></select></label>
+ </div>
+ <p class="note">ప్రతి రోజూ: వారం, తిథి, నక్షత్రం, యోగం, కరణం (అంత్య కాలాలతో), సూర్యోదయాస్తమయాలు, రాహుకాలం, వర్జ్యం.</p>
+ <button class="btn" type="submit" id="go">పంచాంగం తయారుచేయండి</button>
+</form>
+<div class="card" id="dl" style="display:none;text-align:center"><p id="msg" style="margin:0 0 12px"></p><button class="btn" id="pdf">PDF డౌన్‌లోడ్ చేసుకోండి</button></div>
+<div class="wrapx"><div class="pages" id="pages"></div></div>
+</main>
+<script src="js/astronomy-engine.js"></script><script src="js/tables.js"></script><script src="js/engine.js"></script><script src="js/drik.js"></script><script src="js/panchang.js"></script><script src="js/pdf.js"></script>
+<script>
+{
+const PRE=[['మదనపల్లె',13.55,78.50],['తిరుపతి',13.63,79.42],['చిత్తూరు',13.22,79.10],['అనంతపురం',14.68,77.60],['కడప',14.47,78.82],['కర్నూలు',15.83,78.04],['నెల్లూరు',14.44,79.99],['బెంగళూరు',12.972,77.594],['చెన్నై',13.083,80.27],['హైదరాబాదు',17.385,78.487],['విజయవాడ',16.506,80.648],['గుంటూరు',16.306,80.436],['రాజమహేంద్రవరం',16.99,81.78],['కాకినాడ',16.96,82.24],['విశాఖపట్నం',17.687,83.218],['శ్రీకాకుళం',18.30,83.90],['ఒంగోలు',15.50,80.05],['వరంగల్',17.97,79.59],['కరీంనగర్',18.44,79.13],['ఖమ్మం',17.25,80.15]];
+const MN=['జనవరి','ఫిబ్రవరి','మార్చి','ఏప్రిల్','మే','జూన్','జూలై','ఆగస్టు','సెప్టెంబర్','అక్టోబర్','నవంబర్','డిసెంబర్'];
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('pl').innerHTML=PRE.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
+const Y=new Date().getFullYear();$('yr').innerHTML=[Y,Y+1].map(y=>`<option${y===Y+1&&new Date().getMonth()>=10?' selected':''}>${y}</option>`).join('');
+NKEngine.init(NK_TABLES);
+const clk=(pl,t,sr)=>NKP.ttdClock(pl.L(t),sr).replace(/^ప\./,'మ.').replace(/^తె\./,'రాతె.');
+function anga(list,P,pl){const inn=list.filter(s=>s.end<P.sr1);if(!inn.length)return list[0].name+' పూర్తి';
+ return inn.map((s,i)=>(i?'ఉపరి ':'')+s.name+' '+clk(pl,s.end,P.srMin)).join(' ');}
+let fname='';
+$('fm').onsubmit=async e=>{e.preventDefault();
+ const nm=$('nm').value.trim().replace(/\s*గారు$/,'');if(!nm)return;const y=+$('yr').value,p=PRE[+$('pl').value],me=$('me').value;
+ window.SS_GANITA=me==='drik'?'drik':'';
+ $('go').disabled=true;$('go').textContent='లెక్కిస్తోంది…';await new Promise(r=>setTimeout(r,30));
+ const meth=me==='drik'?'దృక్ పద్ధతి':'తెలుగు ఆలయాల పద్ధతి';
+ let h=`<div class="cover pgp"><div class="toran"></div><span class="inv">శ్రీ వేంకట పూర్ణానంద లక్ష్యానంద నాథాయ నమః</span><h2>${y} సంవత్సర పంచాంగం</h2><p>జనవరి – డిసెంబర్ · ${p[0]} · ${meth}</p><div class="nm">${esc(nm)}</div><p>గారి కోసం ప్రత్యేకంగా</p><p style="margin-top:60px;font-size:14px">అత్తూలి శివకుమార్ శర్మ (శివస్వామి), మదనపల్లె<br>sivaswamymadanapalli.com · 94403 50226</p></div>`;
+ for(let m=1;m<=12;m++){
+  const pl={lat:p[1],lon:p[2],tz:5.5,tzid:'Asia/Kolkata'};let rows='';let masa='';
+  const D=NKP.month(y,m,pl);
+  for(const P of D){const C=t=>clk(pl,t,P.srMin);if(!masa&&P.masa)masa=P.masa.label;
+   const vj=P.varjyam.map(v=>v.to<=P.sr1?C(v.from)+'–'+C(v.to):C(v.from)+' ల').join(', ')||'—';
+   rows+=`<tr class="${P.vara===0?'su':''}"><td>${P.d} ${NKP.N.vs[P.vara]}</td><td>${anga(P.T,P,pl)}</td><td>${anga(P.N,P,pl)}</td><td>${anga(P.Y,P,pl)}</td><td>${anga(P.K,P,pl)}</td><td>${C(P.sr)}<br>${C(P.ss)}</td><td>${C(P.rahu.from)}–${C(P.rahu.to)}</td><td>${vj}</td></tr>`;}
+  const m2=D[D.length-1].masa;
+  h+=`<div class="pgx pgp"><div class="hd"><b>${MN[m-1]} ${y}</b><span>${D[0].masa?D[0].masa.samv+' నామ సంవత్సరం':''}<br>${masa}${m2&&m2.label!==masa?' – '+m2.label:''} మాసం</span></div><div class="nm">${esc(nm)} గారి కోసం · ${p[0]}</div>
+  <table><thead><tr><th>తేదీ</th><th>తిథి</th><th>నక్షత్రం</th><th>యోగం</th><th>కరణం</th><th>ఉదయం<br>అస్తమయం</th><th>రాహుకాలం</th><th>వర్జ్యం</th></tr></thead><tbody>${rows}</tbody></table>
+  <div class="ft"><span>${meth} · ఉ/మ/సా/రా/రాతె కాలమానం</span><span>శివస్వామి, మదనపల్లె · sivaswamymadanapalli.com</span></div></div>`;
+  $('go').textContent='లెక్కిస్తోంది… '+m+'/12';await new Promise(r=>setTimeout(r,0));
+ }
+ window.__ran=1;$('pages').innerHTML=h;fname=y+'_panchangam_'+nm.replace(/[^\p{L}\p{N}]+/gu,'_')+'.pdf';
+ $('msg').textContent=nm+' గారి '+y+' పంచాంగం సిద్ధం — 13 పుటలు.';$('dl').style.display='block';
+ $('go').disabled=false;$('go').textContent='మళ్ళీ తయారుచేయండి';$('dl').scrollIntoView({behavior:'smooth'});
+};
+let ranWith=null;
+$('fm').addEventListener('submit',()=>{},true);
+const ss=k=>{try{return sessionStorage.getItem(k)}catch(e){return null}};
+if(ss('vk')){const o=JSON.parse(ss('vk'));try{sessionStorage.removeItem('vk')}catch(e){};$('nm').value=o.nm;$('yr').value=o.yr;$('pl').value=o.pl;$('me').value=o.me;setTimeout(()=>$('go').click(),50);}
+$('me').onchange=()=>{if(window.__ran){try{sessionStorage.setItem('vk',JSON.stringify({nm:$('nm').value,yr:$('yr').value,pl:$('pl').value,me:$('me').value}))}catch(e){};location.reload();}};
+$('pdf').onclick=e=>ssPdf([...document.querySelectorAll('.pgp')],fname,e.currentTarget);
+}
+</script>
+</body>
+</html>

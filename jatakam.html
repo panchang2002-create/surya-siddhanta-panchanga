@@ -47,22 +47,23 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{border-bottom:1px
   <label>ఊరు<select id="pl"></select></label>
   <label>అక్షాంశం (ఉత్తరం)<input id="lat" type="number" step="0.001" inputmode="decimal"></label>
   <label>రేఖాంశం (తూర్పు)<input id="lon" type="number" step="0.001" inputmode="decimal"></label>
-  <label>గణిత పద్ధతి<select id="me"><option value="misra">తెలుగు ఆలయ (మిశ్ర) పద్ధతి</option><option value="drik">దృక్ పద్ధతి (లాహిరి)</option></select></label>
+  <label>గణిత పద్ధతి<select id="me"><option value="misra">తెలుగు ఆలయాల పద్ధతి</option><option value="drik">దృక్ పద్ధతి (లాహిరి)</option></select></label>
  </div>
- <p class="note">మిశ్ర పద్ధతిలో రవి, చంద్రులు సవరించిన సిద్ధాంత నరకంఠీరవ గణితంతో; ఇతర గ్రహాలు, లగ్నం దృక్ గణితం (లాహిరి అయనాంశ) తో. సమయం భారత కాలమానం (IST).</p>
+ <p class="note">తెలుగు ఆలయాల పద్ధతిలో రవి, చంద్రులు సవరించిన సిద్ధాంత నరకంఠీరవ గణితంతో; ఇతర గ్రహాలు, లగ్నం దృక్ గణితం (లాహిరి అయనాంశ) తో. సమయం భారత కాలమానం (IST).</p>
  <button class="btn" type="submit">జాతకం వేయండి</button>
 </form>
-<div id="res">
+<div id="res"><div id="pdfarea" style="background:#fbf6ea;padding:4px">
  <div class="card"><h2 id="rt"></h2><p class="note" id="rs"></p>
   <div class="chart" id="ch"></div></div>
  <div class="card"><h2>జనన పంచాంగం</h2><div class="pg" id="pn"></div></div>
  <div class="card"><h2>గ్రహ స్ఫుటాలు</h2><div class="scroll"><table id="gt"></table></div><p class="note">(వ) = వక్రం</p></div>
  <div class="card"><h2>వింశోత్తరి మహాదశలు</h2><p id="bal"></p><div class="scroll"><table id="dt2"></table></div></div>
- <div class="noprint" style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn" id="pdf">PDF గా సేవ్ / ముద్రణ</button><button class="btn w" id="sh">WhatsApp లో పంపండి</button></div>
+ <p class="note" style="text-align:center">శివస్వామి, మదనపల్లె · sivaswamymadanapalli.com</p></div>
+ <div class="noprint" style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn" id="pdf">PDF డౌన్‌లోడ్</button><button class="btn w" id="prn">ముద్రణ</button><button class="btn w" id="sh">WhatsApp లో పంపండి</button></div>
  <p class="note" style="margin-top:18px">© అత్తూలి శివకుమార్ శర్మ (శివస్వామి), మదనపల్లె · sivaswamymadanapalli.com</p>
 </div>
 </main>
-<script src="js/astronomy-engine.js"></script><script src="js/tables.js"></script><script src="js/engine.js"></script><script src="js/drik.js"></script><script src="js/jataka.js"></script>
+<script src="js/astronomy-engine.js"></script><script src="js/tables.js"></script><script src="js/engine.js"></script><script src="js/drik.js"></script><script src="js/jataka.js"></script><script src="js/pdf.js"></script>
 <script>
 {
 const PRE=[['మదనపల్లె',13.55,78.50],['తిరుపతి',13.63,79.42],['చిత్తూరు',13.22,79.10],['అనంతపురం',14.68,77.60],['కడప',14.47,78.82],['కర్నూలు',15.83,78.04],['నెల్లూరు',14.44,79.99],['బెంగళూరు',12.972,77.594],['చెన్నై',13.083,80.27],['హైదరాబాదు',17.385,78.487],['విజయవాడ',16.506,80.648],['గుంటూరు',16.306,80.436],['రాజమహేంద్రవరం',16.99,81.78],['కాకినాడ',16.96,82.24],['విశాఖపట్నం',17.687,83.218],['శ్రీకాకుళం',18.30,83.90],['ఒంగోలు',15.50,80.05],['వరంగల్',17.97,79.59],['కరీంనగర్',18.44,79.13],['ఖమ్మం',17.25,80.15],['మైసూరు',12.30,76.64],['ముంబై',19.076,72.877],['ఢిల్లీ',28.61,77.21]];
@@ -80,7 +81,7 @@ $('fm').onsubmit=e=>{e.preventDefault();
  const r=SSJataka.compute({y,m,d,hh,mm,lat,lon,tz:5.5,method:$('me').value});last=r;
  const nm=$('nm').value.trim(), plName=$('pl').value==='x'?lat+'°, '+lon+'°':PRE[$('pl').value][0];
  $('rt').textContent=(nm?nm+' — ':'')+'రాశి చక్రం';
- $('rs').textContent=String(d).padStart(2,'0')+'-'+String(m).padStart(2,'0')+'-'+y+' · '+$('tm').value+' IST · '+plName+' · '+($('me').value==='drik'?'దృక్ పద్ధతి':'తెలుగు ఆలయ (మిశ్ర) పద్ధతి');
+ $('rs').textContent=String(d).padStart(2,'0')+'-'+String(m).padStart(2,'0')+'-'+y+' · '+$('tm').value+' IST · '+plName+' · '+($('me').value==='drik'?'దృక్ పద్ధతి':'తెలుగు ఆలయాల పద్ధతి');
  const cells={};for(let i=0;i<12;i++)cells[i]=[];
  cells[r.lagna.rasi].push('<b>లగ్నం</b>');for(const g of r.grahas)cells[g.rasi].push('<b>'+g.short+(g.vakra?'(వ)':'')+'</b>');
  let h='';for(let i=0;i<12;i++){const [rw,cl]=POS[i];h+=`<div class="${i===r.lagna.rasi?'lg':''}" style="grid-row:${rw};grid-column:${cl}"><small>${SSJataka.RASI[i]}</small>${cells[i].join(' ')}</div>`;}
@@ -95,7 +96,7 @@ $('fm').onsubmit=e=>{e.preventDefault();
  $('dt2').innerHTML='<tr><th>మహాదశ</th><th>సంవత్సరాలు</th><th>ప్రారంభం</th><th>ముగింపు</th></tr>'+r.dasa.map((x,i)=>`<tr><td><b>${x.lord}</b></td><td>${x.years}</td><td>${i?fd(x.start):'జననం ('+fd((r.input&&0)||Date.UTC(y,m-1,d,hh,mm)-5.5*3600000)+')'}</td><td>${fd(x.end)}</td></tr>`).join('');
  $('res').style.display='block';$('res').scrollIntoView({behavior:'smooth'});
 };
-$('pdf').onclick=()=>window.print();
+$('pdf').onclick=e=>ssPdf([document.getElementById('pdfarea')],'jatakam_'+(($('nm').value||'').trim().replace(/[^\p{L}\p{N}]+/gu,'_')||'chart')+'.pdf',e.currentTarget);$('prn').onclick=()=>window.print();
 $('sh').onclick=()=>{if(!last)return;const g=last.grahas.map(x=>x.name+' '+x.rasiName+' '+x.deg).join('\n');
  const t=($('nm').value||'జాతకం')+'\n'+$('rs').textContent+'\nలగ్నం: '+last.lagna.rasiName+' '+last.lagna.deg+'\n'+g+'\n\nsivaswamymadanapalli.com';
  location.href='https://wa.me/?text='+encodeURIComponent(t);};

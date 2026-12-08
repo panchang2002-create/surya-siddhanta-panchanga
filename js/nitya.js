@@ -37,9 +37,20 @@ function render(){
   ['దుర్ముహూర్తం',P.durm.map(x=>C(x.from)+' – '+C(x.to)).join(', ')],['వర్జ్యం',vj.join(', ')||'లేదు'],['అమృత కాలం',am.join(', ')||'లేదు']];
  $('np-out').innerHTML=rows.map(r=>`<div class="np-r"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
  $('np-tithi').innerHTML=`<h3>నేటి తిథి వైశిష్ట్యం</h3><p><b>${P.T[0].name}</b> — తిథి అధిదేవత <b>${dev}</b>. ఇది <b>${cls}</b> తిథి (${CLSM[cls]}).${ti===29?' పితృదేవతలకు తర్పణాదులు చేసే దినం.':ti===14?' పూర్ణిమ — వ్రతాలు, సత్యనారాయణ పూజాదులకు ప్రశస్తం.':ti===10||ti===25?' ఏకాదశి — ఉపవాసం, శ్రీహరి స్మరణకు విశేషం.':''}</p>`;
- $('np-head').textContent=String(d).padStart(2,'0')+'-'+String(m).padStart(2,'0')+'-'+y+' · '+p[0]+' · '+(window.SS_GANITA==='drik'?'దృక్ పద్ధతి':'తెలుగు ఆలయ (మిశ్ర) పద్ధతి');
+
+ // ఇప్పటి స్థితి (ఈ రోజే అయితే) + కదిలే వరుస
+ const UNIX0=2440588*1440, nowT=Date.now()/60000+UNIX0, isToday=nowT>=P.sr&&nowT<P.sr1;
+ const nw=$('np-now');
+ if(isToday){const bad=[['రాహుకాలం',P.rahu],['యమగండం',P.yama],['గుళిక కాలం',P.guli],...P.durm.map(x=>['దుర్ముహూర్తం',x]),...[...Q.varjyam,...P.varjyam].map(x=>['వర్జ్యం',x])].find(([n,x])=>nowT>=x.from&&nowT<x.to);
+  nw.style.display='';nw.className='nowx'+(bad?' bad':'');nw.textContent=bad?'ఇప్పుడు '+bad[0]+' — '+C(bad[1].to)+' వరకు':'ఇప్పుడు రాహు, యమ, గుళిక, దుర్ముహూర్త, వర్జ్యాలు లేవు';}
+ else nw.style.display='none';
+ const tk=document.getElementById('tick');
+ if(tk&&isToday){const f=a=>{const x=a.filter(s=>s.end<P.sr1);return x.length?x[0].name+' '+C(x[0].end)+' వరకు':a[0].name+' పూర్తి';};
+  tk.textContent='శ్రీ వేంకట పూర్ణానంద లక్ష్యానంద నాథాయ నమః   ✦   నేడు '+String(d).padStart(2,'0')+'-'+String(m).padStart(2,'0')+'-'+y+', '+P.varaName+'   ✦   '+(P.masa?P.masa.samv+' నామ సంవత్సరం, '+P.masa.label+' మాసం, ':'')+P.paksha+' పక్షం   ✦   తిథి: '+f(P.T)+'   ✦   నక్షత్రం: '+f(P.N)+'   ✦   సూర్యోదయం '+C(P.sr)+', అస్తమయం '+C(P.ss)+'   ✦   రాహుకాలం '+C(P.rahu.from)+' – '+C(P.rahu.to)+'   ✦   '+p[0]+'   ✦   ఉచిత జాతక చక్రం, మీ పేరుతో సంవత్సర పంచాంగం — ఈ site లోనే';}
+ $('np-head').textContent=String(d).padStart(2,'0')+'-'+String(m).padStart(2,'0')+'-'+y+' · '+p[0]+' · '+(window.SS_GANITA==='drik'?'దృక్ పద్ధతి':'తెలుగు ఆలయాల పద్ధతి');
 }
 sel.onchange=render;dt.onchange=render;
 gm.onchange=()=>{location.search=gm.value==='drik'?'?g=drik#nitya':'#nitya';};
-render();
+render();setInterval(()=>{if(document.visibilityState==='visible')render();},60000);
+const pb=$('np-pdf');if(pb)pb.onclick=e=>ssPdf([$('np-card')],'panchangam_'+dt.value+'.pdf',e.currentTarget);
 })();

@@ -63,14 +63,16 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(4vw,14px)}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
 .logo .ic{width:42px;height:42px}.logo .ic svg{width:20px;height:20px}
 .logo b{display:block;color:var(--o2);font-size:17px;line-height:1.2}.logo small{color:var(--soft);font-size:12px}
-.links{display:flex;gap:22px}.links a{text-decoration:none;font-weight:600;font-size:15px}.links a:hover{color:var(--o2)}
+.links{display:flex;gap:16px}.links a{text-decoration:none;font-weight:600;font-size:14.5px;white-space:nowrap}.links a:hover{color:var(--o2)}
+.menu{display:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;min-height:40px;padding:6px 12px;font:inherit;font-weight:700;cursor:pointer}
+@media(max-width:1180px){.links{display:none;position:absolute;top:100%;right:12px;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px;box-shadow:0 10px 30px #4a321230}.links.open{display:flex}.menu{display:block}nav .wrap{position:relative}}
 .lang{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:40px}
-@media(max-width:760px){.links{display:none}}
+
 </style>
 <nav><div class="wrap">
   <a class="logo" href="#top"><span class="ic"><svg><use href="#star"/></svg></span><span><b data-en="Attuli Sivaswamy">అత్తూలి శివస్వామి</b><small data-en="Jyotisha · Panchanga">జ్యోతిషం · పంచాంగం</small></span></a>
-  <div class="links"><a href="#parichayam" data-en="About">పరిచయం</a><a href="#nitya" data-en="Panchangam">నిత్య పంచాంగం</a><a href="jatakam.html" data-en="Horoscope">జాతకం</a><a href="grantham.html" data-en="Book">గ్రంథం</a><a href="#nerchuko" data-en="Learn">నేర్చుకోండి</a><a href="#chitralu" data-en="Gallery">చిత్రాలు</a><a href="#samprad" data-en="Contact">సంప్రదించండి</a></div>
-  <button class="lang" id="lang">English</button>
+  <div class="links"><a href="#parichayam" data-en="About">పరిచయం</a><a href="#nitya" data-en="Panchangam">నిత్య పంచాంగం</a><a href="jatakam.html" data-en="Horoscope">జాతకం</a><a href="grantham.html" data-en="Book">గ్రంథం</a><a href="varshika.html" data-en="Yearly">సంవత్సర పంచాంగం</a><a href="#nerchuko" data-en="Learn">నేర్చుకోండి</a><a href="#chitralu" data-en="Gallery">చిత్రాలు</a><a href="#samprad" data-en="Contact">సంప్రదించండి</a></div>
+  <button class="menu" id="menu" aria-label="మెను">☰ మెను</button><button class="lang" id="lang">English</button>
 </div></nav>
 
 <style>
@@ -110,6 +112,26 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(4vw,14px)}
   </div>
   <div class="strip2"><a href="tel:+919440350226"><svg><use href="#phone"/></svg>+91 94403 50226</a><a href="https://maps.google.com/?q=Madanapalle,Andhra+Pradesh"><svg><use href="#pin"/></svg><span data-en="Madanapalle, Andhra Pradesh">మదనపల్లె, ఆంధ్రప్రదేశ్</span></a></div>
 </header>
+
+<style>
+.tick{overflow:hidden;white-space:nowrap;background:linear-gradient(90deg,#5a3f12,#7a5a24,#5a3f12);color:#fbe9b6;font-weight:600;font-size:15px;padding:9px 0;border-block:2px solid #d9b85c}
+.tick span{display:inline-block;padding-left:100%;animation:tk 55s linear infinite}.tick:hover span{animation-play-state:paused}@keyframes tk{to{transform:translateX(-100%)}}
+.varsha{position:relative;overflow:hidden;border-radius:24px;padding:clamp(24px,4vw,44px);color:#fff;background:linear-gradient(100deg,#4a3212e8,#7a5a24c8 60%,#b8892e99),url(img/golden-dawn-v5.webp) center/cover;box-shadow:0 14px 34px #4a321240;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:center}
+@media(max-width:760px){.varsha{grid-template-columns:minmax(0,1fr)}}
+.varsha h2{text-align:left;color:#fff3c8;margin:0}.varsha p{margin:10px 0 18px;color:#fff1d6;font-size:17px}
+.varsha .free{display:inline-block;background:#e6c46a;color:#3b2a14;font-weight:800;border-radius:999px;padding:4px 14px;font-size:14px;margin-bottom:10px;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06);box-shadow:0 0 0 8px #e6c46a33}}
+.book3d{justify-self:center;width:170px;aspect-ratio:3/4;border-radius:6px 14px 14px 6px;background:linear-gradient(90deg,#3b2a14 0 9%,#fff8e4 9%);color:#4a3212;display:grid;place-items:center;text-align:center;font-weight:800;padding:16px;box-shadow:12px 14px 0 #e6c46a,0 20px 40px #0005;transform:rotate(-6deg);animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:rotate(-4deg) translateY(-8px)}}
+.nowx{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#eef6ee;border:1px solid #b9d8bd;color:#245a33;font-weight:600}
+.nowx.bad{background:#fdeee8;border-color:#efc1ae;color:#8a2c14}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}.rv.in{opacity:1;transform:none}
+</style>
+<div class="tick" aria-label="నేటి విశేషాలు"><span id="tick">శ్రీ వేంకట పూర్ణానంద లక్ష్యానంద నాథాయ నమః</span></div>
+<section class="band" style="padding-bottom:0"><div class="wrap"><div class="varsha rv">
+ <div><span class="free">పూర్తిగా ఉచితం</span><h2>మీ పేరుతో సంవత్సర పంచాంగం</h2><p>మీ పేరు, మీ ఊరు ఇవ్వండి — జనవరి నుంచి డిసెంబర్ వరకు 12 నెలల పంచాంగం మీ పేరుతో PDF గా వెంటనే. తెలుగు ఆలయాల పద్ధతి లేదా దృక్ పద్ధతి.</p><a class="btn by" href="varshika.html">ఇప్పుడే తయారుచేసుకోండి</a></div>
+ <div class="book3d">పంచాంగం<br><small style="font-weight:600">మీ పేరుతో</small></div>
+</div></div></section>
 
 <style>
 .ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
@@ -182,12 +204,11 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(4vw,14px)}
 </style>
 <section class="band" id="nitya"><div class="wrap">
   <h2 data-en="Daily Panchangam">నిత్య పంచాంగం</h2><div class="bar"></div>
-  <div class="npc"><select id="np-place" aria-label="ఊరు"></select><input type="date" id="np-date" aria-label="తేదీ"><select id="np-ganita" aria-label="పద్ధతి"><option value="misra">తెలుగు ఆలయ (మిశ్ర) పద్ధతి</option><option value="drik">దృక్ పద్ధతి</option></select></div>
-  <p id="np-head"></p>
-  <div class="np"><div id="np-out">లెక్కిస్తోంది…</div>
+  <div class="npc"><select id="np-place" aria-label="ఊరు"></select><input type="date" id="np-date" aria-label="తేదీ"><select id="np-ganita" aria-label="పద్ధతి"><option value="misra">తెలుగు ఆలయాల పద్ధతి</option><option value="drik">దృక్ పద్ధతి</option></select><button class="btn bo" id="np-pdf" type="button" style="min-height:44px">PDF డౌన్‌లోడ్</button></div>
+  <div id="np-card"><p id="np-head"></p><p id="np-now" class="nowx"></p><div class="np"><div id="np-out">లెక్కిస్తోంది…</div>
    <div><div class="tv" id="np-tithi"></div>
-    <div class="jc"><h3>ఉచిత జాతక చక్రం</h3><p style="margin:0 0 12px;color:var(--soft)">పుట్టిన తేదీ, సమయం, ఊరు ఇస్తే దృక్ లేదా తెలుగు ఆలయ (మిశ్ర) పద్ధతిలో రాశి చక్రం, గ్రహ స్ఫుటాలు, జనన పంచాంగం, వింశోత్తరి దశలు — PDF గా సేవ్ చేసుకోవచ్చు.</p><a class="btn bo" href="jatakam.html">జాతకం వేయండి</a></div>
-   </div></div>
+    <div class="jc"><h3>ఉచిత జాతక చక్రం</h3><p style="margin:0 0 12px;color:var(--soft)">పుట్టిన తేదీ, సమయం, ఊరు ఇస్తే దృక్ పద్ధతి లేదా తెలుగు ఆలయాల పద్ధతిలో రాశి చక్రం, గ్రహ స్ఫుటాలు, జనన పంచాంగం, వింశోత్తరి దశలు — PDF గా సేవ్ చేసుకోవచ్చు.</p><a class="btn bo" href="jatakam.html">జాతకం వేయండి</a></div>
+   </div></div></div>
 </div></section>
 
 <style>.lvs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}@media(max-width:860px){.lvs{grid-template-columns:repeat(2,minmax(0,1fr))}}.lvc{border-radius:16px;padding:18px;color:#2a1a08;box-shadow:0 6px 16px #7a5a2422}.lvc b{display:block;font-size:19px}.lvc small{opacity:.75}.lvc p{margin:8px 0 0;font-size:14.5px}.cu{background:linear-gradient(135deg,#f0b48a,#c8774a)}.ag{background:linear-gradient(135deg,#f2f2f2,#bfc4c9)}.au{background:linear-gradient(135deg,#f8e08e,#d4a72c)}.dm{background:linear-gradient(135deg,#e6f6ff,#9fd3f0);}.dmd{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 24px}.dmd h4{margin:0 0 8px;color:var(--o2);font-size:18px}.dmd ol{margin:0 0 12px;padding-left:22px}.dmd p{margin:8px 0 0;color:var(--soft)}
@@ -332,9 +353,14 @@ lang.onclick=()=>{en=!en;document.documentElement.lang=en?'en':'te';lang.textCon
  document.querySelectorAll('[data-en]').forEach(n=>{n.innerHTML=en?n.dataset.en:n.dataset.te})};
 }
 </script>
-<script src="js/astronomy-engine.js"></script><script src="js/tables.js"></script><script src="js/engine.js"></script><script src="js/drik.js"></script><script src="js/panchang.js"></script><script src="js/nitya.js"></script>
+<script src="js/astronomy-engine.js"></script><script src="js/tables.js"></script><script src="js/engine.js"></script><script src="js/drik.js"></script><script src="js/panchang.js"></script><script src="js/pdf.js"></script><script src="js/nitya.js"></script>
 <script>
 {
+document.getElementById('menu').onclick=()=>document.querySelector('.links').classList.toggle('open');document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.links').classList.remove('open')));
+// మెల్లగా కనిపించే భాగాలు
+document.querySelectorAll('.band .wrap>h2,.vc,.sv,.card,.lvc,.it,.stat,.gv,.dmd,.pan,.ci').forEach(e=>e.classList.add('rv'));
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 // ఓంకార నాదం — తాకినప్పుడే, తక్కువ శబ్దంతో
 let ac=null,gain=null;const om=document.getElementById('om');
 function start(){if(ac)return;try{ac=new (window.AudioContext||window.webkitAudioContext)();gain=ac.createGain();gain.gain.value=0;gain.connect(ac.destination);
