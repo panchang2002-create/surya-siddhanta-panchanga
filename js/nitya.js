@@ -4,6 +4,9 @@
 const PRE=[['మదనపల్లె',13.55,78.50],['తిరుపతి',13.63,79.42],['కాణిపాకం',13.27,79.04],['అనంతపురం',14.68,77.60],['చిత్తూరు',13.22,79.10],['బెంగళూరు',12.972,77.594],['చెన్నై',13.083,80.27],['హైదరాబాదు',17.385,78.487],['విజయవాడ',16.506,80.648],['విశాఖపట్నం',17.687,83.218],['రాజమహేంద్రవరం',16.99,81.78],['కర్నూలు',15.83,78.04],['నెల్లూరు',14.44,79.99],['కడప',14.47,78.82]];
 const DEV=['అగ్ని','బ్రహ్మ','గౌరీ','గణపతి','నాగదేవతలు','స్కందుడు (సుబ్రహ్మణ్యుడు)','సూర్యుడు','శివుడు','దుర్గాదేవి','యముడు','విశ్వేదేవతలు','శ్రీహరి (విష్ణువు)','మన్మథుడు','శివుడు','చంద్రుడు'];
 const CLS=['నందా','భద్రా','జయా','రిక్తా','పూర్ణా'];
+const DEV_EN=['Agni','Brahma','Gauri','Ganapati','the Naga Devatas','Skanda (Subrahmanya)','Surya','Siva','Durga Devi','Yama','the Vishvedevas','Sri Hari (Vishnu)','Manmatha','Siva','Chandra'];
+const CLS_EN={'నందా':'Nanda','భద్రా':'Bhadra','జయా':'Jaya','రిక్తా':'Rikta','పూర్ణా':'Purna'},CLSM_EN={'నందా':'a tithi that gives joy','భద్రా':'an auspicious tithi','జయా':'a tithi that gives victory','రిక్తా':'an empty tithi — usually avoided for auspicious work','పూర్ణా':'a full tithi — gives complete results'};
+const E_=s=>window.ssEN?window.ssEN(s):s,T_=s=>window.ssTr?window.ssTr(s):s;
 const CLSM={'నందా':'ఆనందాన్నిచ్చే తిథి','భద్రా':'శుభప్రదమైన తిథి','జయా':'విజయాన్నిచ్చే తిథి','రిక్తా':'రిక్త తిథి — శుభకార్యాలకు సాధారణంగా విడుస్తారు','పూర్ణా':'పూర్ణ తిథి — సంపూర్ణ ఫలాన్నిచ్చేది'};
 const qs=new URLSearchParams(location.search);
 if(qs.get('g')==='drik') window.SS_GANITA='drik';
@@ -35,20 +38,21 @@ function render(){
   ['తిథి',anga(P.T,P,pl)],['నక్షత్రం',anga(P.N,P,pl)],['యోగం',anga(P.Y,P,pl)],['కరణం',anga(P.K,P,pl)],
   ['సూర్యోదయం · అస్తమయం',C(P.sr)+' · '+C(P.ss)],['రాహుకాలం',C(P.rahu.from)+' – '+C(P.rahu.to)],['యమగండం',C(P.yama.from)+' – '+C(P.yama.to)],['గుళిక కాలం',C(P.guli.from)+' – '+C(P.guli.to)],
   ['దుర్ముహూర్తం',P.durm.map(x=>C(x.from)+' – '+C(x.to)).join(', ')],['వర్జ్యం',vj.join(', ')||'లేదు'],['అమృత కాలం',am.join(', ')||'లేదు']];
- $('np-out').innerHTML=rows.map(r=>`<div class="np-r"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
- $('np-tithi').innerHTML=`<h3>నేటి తిథి వైశిష్ట్యం</h3><p><b>${P.T[0].name}</b> — తిథి అధిదేవత <b>${dev}</b>. ఇది <b>${cls}</b> తిథి (${CLSM[cls]}).${ti===29?' పితృదేవతలకు తర్పణాదులు చేసే దినం.':ti===14?' పూర్ణిమ — వ్రతాలు, సత్యనారాయణ పూజాదులకు ప్రశస్తం.':ti===10||ti===25?' ఏకాదశి — ఉపవాసం, శ్రీహరి స్మరణకు విశేషం.':''}</p>`;
+ $('np-out').innerHTML=rows.map(r=>`<div class="np-r"><span>${T_(r[0])}</span><b>${E_(r[1])}</b></div>`).join('');
+ if(window.SS_EN){$('np-tithi').innerHTML=`<h3>Significance of Today’s Tithi</h3><p><b>${E_(P.T[0].name)}</b> — presiding deity of the tithi: <b>${ti===29?'the Pitru Devatas':DEV_EN[t15]}</b>. It is a <b>${CLS_EN[cls]}</b> tithi (${CLSM_EN[cls]}).${ti===29?' A day for tarpana to the Pitru Devatas.':ti===14?' Purnima — excellent for vratas and Satyanarayana puja.':ti===10||ti===25?' Ekadashi — special for fasting and remembering Sri Hari.':''}</p>`;}else $('np-tithi').innerHTML=`<h3>నేటి తిథి వైశిష్ట్యం</h3><p><b>${P.T[0].name}</b> — తిథి అధిదేవత <b>${dev}</b>. ఇది <b>${cls}</b> తిథి (${CLSM[cls]}).${ti===29?' పితృదేవతలకు తర్పణాదులు చేసే దినం.':ti===14?' పూర్ణిమ — వ్రతాలు, సత్యనారాయణ పూజాదులకు ప్రశస్తం.':ti===10||ti===25?' ఏకాదశి — ఉపవాసం, శ్రీహరి స్మరణకు విశేషం.':''}</p>`;
 
  // ఇప్పటి స్థితి (ఈ రోజే అయితే) + కదిలే వరుస
  const UNIX0=2440588*1440, nowT=Date.now()/60000+UNIX0, isToday=nowT>=P.sr&&nowT<P.sr1;
  const nw=$('np-now');
  if(isToday){const bad=[['రాహుకాలం',P.rahu],['యమగండం',P.yama],['గుళిక కాలం',P.guli],...P.durm.map(x=>['దుర్ముహూర్తం',x]),...[...Q.varjyam,...P.varjyam].map(x=>['వర్జ్యం',x])].find(([n,x])=>nowT>=x.from&&nowT<x.to);
-  nw.style.display='';nw.className='nowx'+(bad?' bad':'');nw.textContent=bad?'ఇప్పుడు '+bad[0]+' — '+C(bad[1].to)+' వరకు':'ఇప్పుడు రాహు, యమ, గుళిక, దుర్ముహూర్త, వర్జ్యాలు లేవు';}
+  nw.style.display='';nw.className='nowx'+(bad?' bad':'');nw.textContent=E_(bad?'ఇప్పుడు '+bad[0]+' — '+C(bad[1].to)+' వరకు':'ఇప్పుడు రాహు, యమ, గుళిక, దుర్ముహూర్త, వర్జ్యాలు లేవు');}
  else nw.style.display='none';
  const tk=document.getElementById('tick');
  if(tk&&isToday){const f=a=>{const x=a.filter(s=>s.end<P.sr1);return x.length?x[0].name+' '+C(x[0].end)+' వరకు':a[0].name+' పూర్తి';};
-  tk.textContent='శ్రీ వేంకట పూర్ణానంద లక్ష్యానంద నాథాయ నమః   ✦   నేడు '+String(d).padStart(2,'0')+'-'+String(m).padStart(2,'0')+'-'+y+', '+P.varaName+'   ✦   '+(P.masa?P.masa.samv+' నామ సంవత్సరం, '+P.masa.label+' మాసం, ':'')+P.paksha+' పక్షం   ✦   తిథి: '+f(P.T)+'   ✦   నక్షత్రం: '+f(P.N)+'   ✦   సూర్యోదయం '+C(P.sr)+', అస్తమయం '+C(P.ss)+'   ✦   రాహుకాలం '+C(P.rahu.from)+' – '+C(P.rahu.to)+'   ✦   '+p[0]+'   ✦   ఉచిత జాతక చక్రం, మీ పేరుతో సంవత్సర పంచాంగం — ఈ site లోనే';}
- $('np-head').textContent=String(d).padStart(2,'0')+'-'+String(m).padStart(2,'0')+'-'+y+' · '+p[0]+' · '+(window.SS_GANITA==='drik'?'దృక్ పద్ధతి':'తెలుగు ఆలయాల పద్ధతి');
+  tk.textContent=E_('శ్రీ వేంకట పూర్ణానంద లక్ష్యానంద నాథాయ నమః   ✦   నేడు '+String(d).padStart(2,'0')+'-'+String(m).padStart(2,'0')+'-'+y+', '+P.varaName+'   ✦   '+(P.masa?P.masa.samv+' నామ సంవత్సరం, '+P.masa.label+' మాసం, ':'')+P.paksha+' పక్షం   ✦   తిథి: '+f(P.T)+'   ✦   నక్షత్రం: '+f(P.N)+'   ✦   సూర్యోదయం '+C(P.sr)+', అస్తమయం '+C(P.ss)+'   ✦   రాహుకాలం '+C(P.rahu.from)+' – '+C(P.rahu.to)+'   ✦   '+p[0]+'   ✦   ఉచిత జాతక చక్రం, మీ పేరుతో సంవత్సర పంచాంగం — ఈ site లోనే');}
+ $('np-head').textContent=E_(String(d).padStart(2,'0')+'-'+String(m).padStart(2,'0')+'-'+y+' · '+p[0]+' · '+(window.SS_GANITA==='drik'?'దృక్ పద్ధతి':'తెలుగు ఆలయాల పద్ధతి'));
 }
+window.npRender=render;
 sel.onchange=render;dt.onchange=render;
 gm.onchange=()=>{location.search=gm.value==='drik'?'?g=drik#nitya':'#nitya';};
 render();setInterval(()=>{if(document.visibilityState==='visible')render();},60000);
