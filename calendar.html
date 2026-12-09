@@ -8,7 +8,7 @@
 <link rel="icon" href="img/favicon.png">
 <style>
 /* అక్షరాలు సైట్‌లోనే (OFL ఉచిత అక్షరాలు) — ఇంటర్నెట్ నెమ్మదిగా ఉన్నా క్యాలెండర్ అక్షరాలు సరిగ్గా వస్తాయి */
-@font-face{font-family:"Ramabhadra";font-weight:400;font-display:swap;src:url(fonts/ramabhadra-telugu-400-normal.woff2) format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC}
+@font-face{font-family:"Noto Sans Kannada";font-weight:400 600;font-display:swap;src:url(fonts/noto-sans-kannada-kannada-400-normal.woff2) format("woff2");unicode-range:U+0C80-0CF3,U+200C-200D,U+25CC}@font-face{font-family:"Noto Sans Kannada";font-weight:700 900;font-display:swap;src:url(fonts/noto-sans-kannada-kannada-700-normal.woff2) format("woff2");unicode-range:U+0C80-0CF3,U+200C-200D,U+25CC}@font-face{font-family:"Ramabhadra";font-weight:400;font-display:swap;src:url(fonts/ramabhadra-telugu-400-normal.woff2) format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC}
 @font-face{font-family:"Ramabhadra";font-weight:400;font-display:swap;src:url(fonts/ramabhadra-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20B9}
 @font-face{font-family:"Noto Sans Telugu";font-weight:400 600;font-display:swap;src:url(fonts/noto-sans-telugu-telugu-400-normal.woff2) format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC}
 @font-face{font-family:"Noto Sans Telugu";font-weight:700;font-display:swap;src:url(fonts/noto-sans-telugu-telugu-700-normal.woff2) format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC}
@@ -18,7 +18,7 @@
 @font-face{font-family:"Noto Sans Telugu";font-weight:800 900;font-display:swap;src:url(fonts/noto-sans-telugu-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20B9}
 :root{--bg:#fbf6ea;--ink:#3b2a14;--soft:#6e5b3f;--o1:#b8892e;--o2:#7a5a24;--line:#ecdcb4;--card:#fffdf6}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg) url(img/ivory-silk-v5.webp) center top/100% auto repeat-y;color:var(--ink);font:16px/1.6 "Noto Sans Telugu",sans-serif}
+body{margin:0;background:var(--bg) url(img/ivory-silk-v5.webp) center top/100% auto repeat-y;color:var(--ink);font:16px/1.6 "Noto Sans Telugu","Noto Sans Kannada",sans-serif}
 .top{position:relative;text-align:center;padding:96px 16px 22px;background:linear-gradient(90deg,#fff8e4b0,#fffdf4e0 48%,#fff8e4b0),url(img/ivory-silk-v5.webp) center/cover;overflow:hidden}
 .toran{position:absolute;left:0;right:0;top:0;height:92px;background:url(img/mango-toran-v3.webp) center -24px/410px 137px repeat-x}
 .top a{position:absolute;left:14px;top:96px;color:var(--o2);font-weight:700;text-decoration:none}
@@ -48,6 +48,7 @@ input[type=file]{padding:8px;font-size:14px}
 .hint{background:#fff6dc;border:1px dashed #d9b85c;border-radius:12px;padding:10px 14px;font-size:14px}
 </style>
 <style id="dz">.btn:not(.lt),#go{background:linear-gradient(135deg,#8a631f,#563e14)!important}</style>
+<script src="app/lang.js"></script>
 </head>
 <body>
 <header class="top"><div class="toran"></div><a href="index.html">← ముఖపుట</a>
@@ -77,8 +78,9 @@ input[type=file]{padding:8px;font-size:14px}
 </div>
 
 <div class="card">
- <h3>3. సంవత్సరం, ఊరు, పద్ధతి</h3>
+ <h3>3. సంవత్సరం, ఊరు, పద్ధతి, భాష</h3>
  <div class="f">
+  <label>క్యాలెండర్ భాష / Language<select id="ssLang"><option value="te">తెలుగు</option><option value="kn">ಕನ್ನಡ</option><option value="en">English</option></select></label>
   <label>సంవత్సరం<select id="y"></select></label>
   <label>ఊరు<select id="pl"></select></label>
   <label>గణిత పద్ధతి<select id="me"><option value="temple">తెలుగు ఆలయాల పద్ధతి</option><option value="drik">దృక్ పద్ధతి</option></select></label>
@@ -118,7 +120,8 @@ const DVI={g:'ganesha.jpg',e:'vishnu.jpg',s:'shiva.jpg',p:'shiva.jpg'};
 const GREET=[['ఉగాది','ఉగాది'],['సంక్రాంతి','సంక్రాంతి'],['శ్రీరామ నవమి','శ్రీరామనవమి'],['వినాయక చవితి','వినాయక చవితి'],['విజయ దశమి','దసరా'],['దీపావళి','దీపావళి'],['మహా శివరాత్రి','మహాశివరాత్రి'],['కృష్ణ జన్మాష్టమి','శ్రీకృష్ణాష్టమి'],['వరలక్ష్మీ','వరలక్ష్మీ వ్రత'],['హోలికా','హోళీ'],['కార్తీక పూర్ణిమ','కార్తీక పూర్ణిమ'],['వైకుంఠ','వైకుంఠ ఏకాదశి'],['రథ సప్తమి','రథసప్తమి'],['అక్షయ తృతీయ','అక్షయ తృతీయ'],['హనుమజ్జయంతి','హనుమజ్జయంతి'],['నాగుల చవితి','నాగుల చవితి']];
 const COL={ink:'#1B1B1B',red:'#C1121F',dred:'#8E0B16',green:'#14532D',blue:'#1E3A8A',gold:'#B7791F',fest:'#FFE45E',wd:'#FFF6D6',line:'#2B2B2B',soft:'#6B4E16',yel:'#FFD21F',cream:'#FFFBEA'};
 const BWC={ink:'#000',red:'#000',dred:'#000',green:'#000',blue:'#000',gold:'#000',fest:'#FFFFFF',wd:'#FFFFFF',line:'#000',soft:'#000',yel:'#FFFFFF',cream:'#FFFFFF'};
-const SANS='"Noto Sans Telugu",sans-serif',DISP='"Ramabhadra","Noto Sans Telugu",sans-serif';
+const LG=(window.SSLang&&SSLang.lang())||'te',WD_FULL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],TTL={te:'తెలుగు క్యాలెండర్ · పంచాంగం',kn:'ಕ್ಯಾಲೆಂಡರ್ · ಪಂಚಾಂಗ',en:'Calendar · Panchangam'}[LG]||'తెలుగు క్యాలెండర్ · పంచాంగం',TRx=t=>window.SSLang?SSLang.tr(t):t;
+const SANS='"Noto Sans Telugu","Noto Sans Kannada",sans-serif',DISP='"Ramabhadra","Noto Sans Telugu","Noto Sans Kannada",sans-serif';
 
 /* అమరికలు దాచుకోవడం */
 const DEF={n:'',s:'',a:'',p:'',mv:'',g:'',pos:'bot',dei:'ganapati',dimg:'',pimg:'',y:0,pl:0,me:'temple',bw:'',m:1};
@@ -127,6 +130,7 @@ const save=()=>{try{localStorage.setItem('gc.v',JSON.stringify(V));}catch(e){try
 
 /* ఫారం */
 const now=new Date(),Y0=now.getFullYear();
+try{$('ssLang').value=(window.SSLang&&SSLang.lang())||'te';}catch(e){}
 $('y').innerHTML=[Y0,Y0+1,Y0+2].map(y=>`<option value="${y}">${y} జనవరి – డిసెంబర్</option>`).join('');
 if(!V.y)V.y=now.getMonth()>=9?Y0+1:Y0;$('y').value=V.y;
 $('pl').innerHTML=PRE.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');$('pl').value=V.pl;
@@ -212,14 +216,14 @@ async function page(y,m){const bw=!!V.bw,C=bw?BWC:COL,W=2200,H=3400,cv=document.
   const rows=[[name,C.green,'400',150,70,DISP]];if(V.s)rows.push([V.s,C.blue,'700',58,30,SANS]);if(V.a)rows.push([V.a,C.red,'700',52,28,SANS]);if(V.p)rows.push(['☎ '+V.p,C.ink,'700',50,28,SANS]);
   nameBlock(c,C,rows,nx,ty+6,nw,HY+HH-140-ty-12,'center');
   const by=HY+HH-120;c.fillStyle=C.red;rrect(c,rx,by,rw,120,18);c.fill();if(bw){c.strokeStyle='#000';c.lineWidth=3;c.stroke();}
-  c.fillStyle=bw?'#000':'#fff';c.textAlign='center';const tt=y+' తెలుగు క్యాలెండర్ · పంచాంగం';fit(c,tt,rw-60,'400',78,40,DISP);c.fillText(tt,rx+rw/2,by+90);
+  c.fillStyle=bw?'#000':'#fff';c.textAlign='center';const tt=y+' '+TTL;fit(c,tt,rw-60,'400',78,40,DISP);c.fillText(tt,rx+rw/2,by+90);
  }else{
   /* పేరు కింద: పైన పెద్ద సంవత్సరం, పసుపు పట్టీ */
   const bh=HY+HH-ty-150;c.fillStyle=C.red;rrect(c,rx,ty,rw,bh,22);c.fill();if(bw){c.strokeStyle='#000';c.lineWidth=3;c.stroke();}
   c.fillStyle=bw?'#000':'#fff';c.textAlign='center';fit(c,String(y),rw-80,'400',Math.min(330,bh*0.95),120,DISP);const mt=c.measureText(String(y));
   c.fillText(String(y),rx+rw/2,ty+bh/2+(mt.actualBoundingBoxAscent-mt.actualBoundingBoxDescent)/2);
   const sy=HY+HH-130;c.fillStyle=C.yel;rrect(c,rx,sy,rw,130,18);c.fill();c.strokeStyle=C.red;c.lineWidth=4;c.stroke();
-  c.fillStyle=C.dred;const tt='తెలుగు క్యాలెండర్ · పంచాంగం';fit(c,tt,rw-60,'400',90,44,DISP);c.fillText(tt,rx+rw/2,sy+98);
+  c.fillStyle=C.dred;const tt=TTL;fit(c,tt,rw-60,'400',90,44,DISP);c.fillText(tt,rx+rw/2,sy+98);
  }
 
  /* 2. సంవత్సర-మాస వివరం, నెల పేరు, ఉదయాస్తమయాలు */
@@ -227,16 +231,16 @@ async function page(y,m){const bw=!!V.bw,C=bw?BWC:COL,W=2200,H=3400,cv=document.
  const bx=X0,by=ry+24,bw1=520,bh=rh-34;c.strokeStyle=C.line;c.lineWidth=3;c.fillStyle=C.cream;c.fillRect(bx,by,bw1,bh);c.strokeRect(bx,by,bw1,bh);
  const x1=dayOf(J1),xl=dayOf(J1+nd-1);
  const mdesc=x=>(x.masa.adhika?'అధిక ':'')+x.masa.short+' '+(x.T[0].idx<15?'శుక్ల':'బహుళ')+' '+x.T[0].name;
- const info=`స్వస్తిశ్రీ చాంద్రమాన శ్రీ ${x1.masa.samv} నామ సంవత్సర ${mdesc(x1)} నుండి`+(xl.masa.samv!==x1.masa.samv?` శ్రీ ${xl.masa.samv} నామ సంవత్సర`:'')+` ${mdesc(xl)} వరకు. శాలివాహన శకం ${x1.masa.saka}.`;
+ const info=LG==='en'?`Swasti Sri Chandramana ${TRx(x1.masa.samv)}`+(xl.masa.samv!==x1.masa.samv?`–${TRx(xl.masa.samv)}`:'')+` nama Samvatsara, ${TRx(mdesc(x1))} to ${TRx(mdesc(xl))}. Shaka ${x1.masa.saka}.`:`స్వస్తిశ్రీ చాంద్రమాన శ్రీ ${x1.masa.samv} నామ సంవత్సర ${mdesc(x1)} నుండి`+(xl.masa.samv!==x1.masa.samv?` శ్రీ ${xl.masa.samv} నామ సంవత్సర`:'')+` ${mdesc(xl)} వరకు. శాలివాహన శకం ${x1.masa.saka}.`;
  c.textAlign='left';c.fillStyle=C.ink;c.font='500 33px '+SANS;wrap(c,info,bw1-30).slice(0,5).forEach((l,i)=>c.fillText(l,bx+16,by+50+i*44));
  const sw=460,sx=X1-sw;c.fillStyle=C.cream;c.fillRect(sx,by,sw,bh);c.strokeRect(sx,by,sw,bh);c.textAlign='center';c.font='700 30px '+SANS;c.fillStyle=C.blue;
- [['తేది',sx+70],['ఉదయం',sx+215],['అస్తమయం',sx+370]].forEach(([t,xx])=>c.fillText(t,xx,by+46));
+ [[LG==='en'?'Date':'తేది',sx+70],['ఉదయం',sx+215],['అస్తమయం',sx+370]].forEach(([t,xx])=>c.fillText(t,xx,by+46));
  c.font='700 35px '+SANS;c.fillStyle=C.ink;[1,8,15,22,29].filter(d=>d<=nd).forEach((d,i)=>{const s=P.sunTimes(J1+d-1,pl),hm=t=>{const l=Math.round(E.fmod(L(t),1440));let h=Math.floor(l/60)%12;if(!h)h=12;return h+'.'+P.pad(l%60);};
   c.fillText(String(d),sx+70,by+94+i*42);c.fillText(hm(s.rise),sx+215,by+94+i*42);c.fillText(hm(s.set),sx+370,by+94+i*42);});
  const mx=bx+bw1+20,mw=sx-20-mx;c.fillStyle=bw?'#fff':C.green;rrect(c,mx,by,mw,bh,14);c.fill();if(bw){c.strokeStyle='#000';c.stroke();}
  const half=mw*0.46;c.fillStyle=bw?'#000':'#fff';c.textAlign='center';fit(c,String(y),half-20,'400',200,100,DISP);c.fillText(String(y),mx+half/2+16,by+bh/2+70);
  c.fillStyle=bw?'#000':C.yel;fit(c,MN[m-1],mw-half-40,'400',110,50,DISP);c.fillText(MN[m-1],mx+half+(mw-half)/2,by+bh/2-6);
- c.fillStyle=bw?'#000':'#fff';fit(c,MN_EN[m-1],mw-half-40,'800',70,36,'"Noto Sans Telugu",Arial,sans-serif');c.fillText(MN_EN[m-1],mx+half+(mw-half)/2,by+bh/2+86);
+ const M2=LG==='en'?(TRx(x1.masa.short)+(xl.masa.short!==x1.masa.short?' – '+TRx(xl.masa.short):'')):MN_EN[m-1];c.fillStyle=bw?'#000':'#fff';fit(c,M2,mw-half-40,'800',70,36,'"Noto Sans Telugu",Arial,sans-serif');c.fillText(M2,mx+half+(mw-half)/2,by+bh/2+86);
 
  /* 3. గడులు */
  const FH=top?150:330,gy=ry+rh+18,gx=X0,gw=IW,gh=H-M-34-FH-gy,wdw=330,ncol=6,cw=(gw-wdw)/ncol,rhh=gh/7;
@@ -247,7 +251,7 @@ async function page(y,m){const bw=!!V.bw,C=bw?BWC:COL,W=2200,H=3400,cv=document.
   c.fillStyle=C.wd;c.fillRect(gx,yy,wdw,rhh);
   const fJ=J1+E.fmod(r-off,7),fx=dayOf(fJ);
   c.textAlign='left';c.fillStyle=r===0?C.red:C.blue;c.font='800 '+Math.round(DZ*0.5)+'px "Noto Sans Telugu",Arial,sans-serif';c.fillText(WD_EN[r],gx+20,yy+DZ*0.56);
-  c.fillStyle=r===0?C.red:C.green;fit(c,WD_TE[r],wdw-40,'400',Math.round(DZ*0.58),36,DISP);c.fillText(WD_TE[r],gx+20,yy+DZ*1.2);
+  c.fillStyle=r===0?C.red:C.green;{const wt=LG==='en'?WD_FULL[r]:WD_TE[r];fit(c,wt,wdw-40,'400',Math.round(DZ*0.58),36,DISP);c.fillText(wt,gx+20,yy+DZ*1.2);}
   c.fillStyle=C.ink;const tl=[];const rng=(a,b)=>teClk(a)+'–'+teClk(b).replace(/^\S+\s/,'');
   if(fx.rahu)tl.push('రాహు '+rng(fx.rahu.from,fx.rahu.to));if(fx.yama)tl.push('యమ '+rng(fx.yama.from,fx.yama.to));
   (fx.durm||[]).filter(q=>!q.night).forEach(q=>tl.push('దు '+rng(q.from,q.to)));

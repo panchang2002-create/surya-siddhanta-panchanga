@@ -1,6 +1,8 @@
+sheet
+_source_zip_v*.zip
+_to_delete
+deploy_log.txt
 PUBLISH-WEBSITE.cmd
 site-patch.ps1
-deploy_log.txt
-_to_delete
 *.zip
 .git
