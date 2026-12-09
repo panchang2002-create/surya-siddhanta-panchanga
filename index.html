@@ -73,7 +73,7 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(4vw,14px)}
 </style>
 <nav><div class="wrap">
   <a class="logo" href="#top"><span class="ic"><svg><use href="#star"/></svg></span><span><b data-en="Attuli Sivaswamy">అత్తూలి శివస్వామి</b><small data-en="Jyotisha · Panchanga">జ్యోతిషం · పంచాంగం</small></span></a>
-  <div class="links"><a href="#parichayam" data-en="Gurus">గురువందనం</a><a href="#nitya" data-en="Panchangam">నిత్య పంచాంగం</a><a href="app/#go=more:jat" data-en="Horoscope">జాతకం</a><a href="grantham.html" data-en="Book">గ్రంథం</a><a href="varshika.html" data-en="Yearly">మీ పేరుతో పంచాంగం</a><a href="#nerchuko" data-en="Learn">నేర్చుకోండి</a><a href="parichayam.html" data-en="About me">స్వీయ పరిచయం</a><a href="#samprad" data-en="Contact">సంప్రదించండి</a></div>
+  <div class="links"><a href="#parichayam" data-en="Gurus">గురువందనం</a><a href="#nitya" data-en="Panchangam">నిత్య పంచాంగం</a><a href="app/#go=more:jat" data-en="Horoscope">జాతకం</a><a href="rashiphalalu.html" data-en="Rashi phalalu">రాశి ఫలాలు</a><a href="app/#go=muh" data-en="Muhurtas">ముహూర్తాలు</a><a href="grantham.html" data-en="Book">గ్రంథం</a><a href="varshika.html" data-en="Yearly">మీ పేరుతో పంచాంగం</a><a href="#nerchuko" data-en="Learn">నేర్చుకోండి</a><a href="vishayalu.html" data-en="Posts">విశేషాలు</a><a href="parichayam.html" data-en="About me">స్వీయ పరిచయం</a><a href="#samprad" data-en="Contact">సంప్రదించండి</a></div>
   <button class="menu" id="menu" aria-label="మెను">☰ మెను</button><button class="lang" id="lang">English</button>
 </div></nav>
 
@@ -156,6 +156,22 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(4vw,14px)}
 .gv dt{color:var(--o2);font-weight:700;font-size:14px;margin-top:10px}.gv dd{margin:2px 0}.gv small{color:var(--soft)}
 .gw{columns:2 320px;column-gap:40px}.gw h3,.gw dt{break-after:avoid}.gw dd{break-inside:avoid}
 </style>
+<style>
+#vishesh[hidden]{display:none}.vs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:900px){.vs{grid-template-columns:minmax(0,1fr)}}
+.vp{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 6px 18px rgba(122,90,36,.08);transition:transform .2s}
+a.vp:hover{transform:translateY(-3px)}.vp img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#efe2c2}
+.vp .b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px}.vp .t{font-size:12.5px;font-weight:800;color:#1d4a33;background:#e4f1e9;border-radius:6px;padding:1px 8px;width:max-content}
+.vp h3{margin:0;font-size:19px;color:#3b2a14}.vp .d{font-size:13px;color:var(--soft)}.vp p{margin:0;color:var(--soft);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+</style>
+<section class="band" id="vishesh" hidden><div class="wrap">
+  <h2 data-en="Latest">తాజా విశేషాలు</h2><div class="bar"></div>
+  <div class="vs" id="vsL"></div>
+  <p style="text-align:center;margin-top:22px"><a class="btn bo" href="vishayalu.html" data-en="All posts">అన్ని విశేషాలు, వ్యాసాలు</a></p>
+</div></section>
+<script src="js/posts.js"></script>
+<script>SSPosts.load(L=>{if(!L||!L.length)return;const E=SSPosts.esc;document.getElementById('vsL').innerHTML=L.slice(0,3).map(p=>`<a class="vp" href="vishayalu.html#${p.id}">${p.img?`<img src="${E(p.img)}" alt="" loading="lazy">`:''}<div class="b"><span class="t">${E(p.type)}</span><h3>${E(p.title)}</h3><span class="d">${SSPosts.fdate(p.d)}</span><p>${E(p.body)}</p></div></a>`).join('');document.getElementById('vishesh').hidden=false;});</script>
+
 <section class="band" id="parichayam"><div class="wrap">
   <h2 data-en="Guru Vandanam">గురువందనం</h2><div class="bar"></div>
   <p class="sub" data-en="Whatever little I have learned is entirely the grace of my gurus.">నేర్చుకున్న కొద్దిపాటి విద్య అంతా గురువుల అనుగ్రహమే.</p>
@@ -177,7 +193,7 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(4vw,14px)}
 <style>
 .svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media(max-width:860px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.svc{grid-template-columns:minmax(0,1fr)}}
-.sv{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 18px;text-align:center;box-shadow:0 6px 18px rgba(122,90,36,.07);transition:transform .2s}
+.sv{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 18px;text-align:center;box-shadow:0 6px 18px rgba(122,90,36,.07);transition:transform .2s}
 .sv:hover{transform:translateY(-4px)}.sv .ic{margin:0 auto 14px}.sv h3{font-size:19px}.sv p{margin:6px 0 0;color:var(--soft);font-size:15px}
 .cta{margin-top:30px;border-radius:20px;padding:30px 20px;text-align:center;background:linear-gradient(135deg,light-dark(#fbf3df,#1d3226),light-dark(#f3e5c2,#22382a));border:1px solid var(--line)}
 .cta h3{font-size:24px}.cta p{color:var(--soft);margin:6px 0 18px}
@@ -224,15 +240,17 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(4vw,14px)}
   </div>
 </div></section>
 
+<style>.sv .go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:14.5px;color:#fff;background:linear-gradient(135deg,#8a631f,#563e14);border-radius:999px;padding:7px 18px;min-height:40px}.sv .go::after{content:"›";font-size:19px;line-height:1}a.sv:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(122,90,36,.16)}a.sv:active{transform:scale(.98)}.sv.soon{opacity:.85}.sv.soon .go{background:#e9dcc0;color:#5e4419}.sv.soon .go::after{content:""}.sv p{margin-bottom:14px}</style>
 <section class="band" id="sevalu" style="background:light-dark(#f6edd6,#182a20)"><div class="wrap">
   <h2 data-en="Services">సేవలు</h2><div class="bar"></div>
   <div class="svc">
-    <div class="sv"><div class="ic"><svg><use href="#book"/></svg></div><h3 data-en="Horoscope study">జాతక పరిశీలన</h3><p data-en="Reading the birth chart by shastra">శాస్త్ర ప్రకారం జన్మ జాతక పరిశీలన</p></div>
-    <div class="sv"><div class="ic"><svg><use href="#heart"/></svg></div><h3 data-en="Marriage matching">వివాహ పొంతన</h3><p data-en="Matching of the couple's horoscopes">వధూవరుల జాతక పొంతన</p></div>
-    <div class="sv"><div class="ic"><svg><use href="#clock"/></svg></div><h3 data-en="Muhurta">ముహూర్త నిర్ణయం</h3><p data-en="Muhurtas for auspicious events">శుభకార్యాలకు ముహూర్తాలు</p></div>
-    <div class="sv"><div class="ic"><svg><use href="#fire"/></svg></div><h3 data-en="Shubha karyas">శుభకార్యాలు</h3><p data-en="Pujas, vratas and homas by purohitas">పురోహితుల ద్వారా పూజలు, వ్రతాలు, హోమాలు</p></div>
-    <div class="sv"><div class="ic"><svg><use href="#cal"/></svg></div><h3 data-en="Panchangam">పంచాంగ రచన</h3><p data-en="Panchangams and temple festival calendars">పంచాంగాలు, ఆలయ ఉత్సవ క్యాలెండర్లు</p></div>
-    <div class="sv"><div class="ic"><svg><use href="#cap"/></svg></div><h3 data-en="Free teaching">ఉచిత బోధన</h3><p data-en="Jyotisha and panchanga ganita classes">జ్యోతిషం, పంచాంగ గణిత తరగతులు</p></div>
+    <a class="sv" href="app/#go=more:jat"><div class="ic"><svg><use href="#book"/></svg></div><h3 data-en="Horoscope">జాతకం</h3><p data-en="Birth chart, dashas, PDF — free">పుట్టిన తేదీ, సమయం, ఊరు ఇస్తే జాతక చక్రం, దశలు, PDF</p><span class="go" data-en="Open">తెరవండి</span></a>
+    <a class="sv" href="rashiphalalu.html"><div class="ic"><svg><use href="#star"/></svg></div><h3 data-en="Rashi phalalu">రాశి ఫలాలు</h3><p data-en="Today, this week, month and year">నేడు, ఈ వారం, ఈ నెల, ఈ సంవత్సరం — గ్రహ గోచారంతో</p><span class="go" data-en="Open">తెరవండి</span></a>
+    <a class="sv" href="app/#go=muh"><div class="ic"><svg><use href="#clock"/></svg></div><h3 data-en="Check a muhurta">ముహూర్త పరిశీలన</h3><p data-en="Enter a date and time to see doshas">మీరు అనుకున్న తేదీ, సమయం ఇస్తే ఏకవింశతి మహాదోషాలు, తారాబలం, పంచకం</p><span class="go" data-en="Open">తెరవండి</span></a>
+    <a class="sv" href="app/#go=muh"><div class="ic"><svg><use href="#fire"/></svg></div><h3 data-en="General muhurtas">శుభకార్యాల ముహూర్తాలు</h3><p data-en="Month-wise general muhurtas by karya">వివాహం, గృహప్రవేశం, ఉపనయనం మొదలైన కార్యాలకు నెలవారీ సాధారణ ముహూర్తాలు</p><span class="go" data-en="Open">తెరవండి</span></a>
+    <div class="sv soon" aria-disabled="true"><div class="ic"><svg><use href="#heart"/></svg></div><h3 data-en="Marriage matching">వివాహ పొంతన</h3><p data-en="Coming soon here">వధూవరుల జాతక పొంతన — త్వరలో ఇక్కడే</p><span class="go" data-en="Soon">త్వరలో</span></div>
+    <a class="sv" href="varshika.html"><div class="ic"><svg><use href="#cal"/></svg></div><h3 data-en="Panchangam">పంచాంగం · క్యాలెండర్</h3><p data-en="Yearly panchangam and wall calendar in your name">మీ పేరుతో వార్షిక పంచాంగం, గోడ క్యాలెండర్ PDF</p><span class="go" data-en="Open">తెరవండి</span></a>
+    <a class="sv" href="#nerchuko"><div class="ic"><svg><use href="#cap"/></svg></div><h3 data-en="Free teaching">ఉచిత బోధన</h3><p data-en="Jyotisha and panchanga ganita classes">జ్యోతిషం, పంచాంగ గణిత తరగతులు</p><span class="go" data-en="Join">చేరండి</span></a>
   </div>
   <div class="cta"><h3 data-en="Contact for your questions">మీ సందేహాలకు సంప్రదించండి</h3><p data-en="Call or send a WhatsApp message">ఫోన్ చేయండి లేదా WhatsApp లో సందేశం పంపండి</p><a class="btn bo" href="tel:+919440350226"><svg><use href="#phone"/></svg><span data-en="Call now">ఫోన్ చేయండి</span></a></div>
 </div></section>

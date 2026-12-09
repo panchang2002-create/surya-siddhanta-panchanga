@@ -1,0 +1,6 @@
+PUBLISH-WEBSITE.cmd
+site-patch.ps1
+deploy_log.txt
+_to_delete
+*.zip
+.git
